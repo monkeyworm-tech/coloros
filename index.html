@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ColorOS Phone</title>
 <link rel="icon" href="https://images.dwncdn.net/images/t_app-icon-l/p/d520014e-daf4-451a-8a8c-9aacc33f4d25/2693453914/mumuplayer-1-logo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +14,7 @@
 <style>
 :root{--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;overflow:hidden;touch-action:manipulation}
 body{background:#060a17;color:#fff;cursor:default;font-family:'Segoe UI','Segoe UI Variable Text',system-ui,-apple-system,Arial,sans-serif;user-select:none;-webkit-user-select:none}
 body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M3%202.5%20L3%2019.5%20L15.5%2011%20Z'%20fill='%23ffffff'%20stroke='%23000000'%20stroke-width='1.7'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='11.3'%20cy='15.3'%20r='2.4'%20fill='%234aa3e8'%20stroke='%23000000'%20stroke-width='1.3'/%3E%3C/svg%3E") 3 3, auto}
 button,input,a,[role="button"],label{cursor:inherit}
@@ -1079,24 +1082,39 @@ html.lightui #ui #hs-ovl .hs-bar,html.lightui #ui #hs-ovl .hs-list{filter:invert
 .gav-btn.gav-l{left:16px}
 .gav-btn.gav-r{right:16px}
 
-/* ============ RECENTS (android nav button) ============ */
-.recov{position:absolute;inset:0;z-index:520;background:rgba(4,6,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:avIn .2s ease both}
+/* ============ RECENTS (android nav button — deck carousel) ============ */
+.recov{position:absolute;inset:0;z-index:520;background:rgba(4,6,10,.55);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);display:flex;flex-direction:column;justify-content:flex-end;animation:avIn .2s ease both;touch-action:none}
 .rec-title{color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em}
-.rec-row{display:flex;gap:18px;overflow-x:auto;max-width:92%;padding:12px 8px;scrollbar-width:none;align-items:center;justify-content:center}
-.rec-row::-webkit-scrollbar{display:none}
-.rec-card{position:relative;flex:none;width:196px;height:122px;border-radius:14px;overflow:hidden;background:#15181e;border:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .18s var(--ease),background .15s}
-.rec-card:hover{transform:translateY(-5px);background:#1a1e25}
-.rec-card .ic{width:52px;height:52px}
-.rec-card .ic svg{width:100%;height:100%;display:block}
-.rec-card .nm{color:#e8eaee;font-size:13px;font-weight:600;max-width:172px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-x{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s,background .13s}
-.rec-card:hover .rec-x{opacity:1}
-.rec-x:hover{background:#d5432f}
-.rec-x svg{width:9px;height:9px}
+#appview{transition:transform .34s var(--ease)}
+html.reczoom #appview{transform:scale(.72) translateY(10px);transform-origin:50% 42%}
+.rec-deck{position:relative;flex:1;min-height:0;overflow:hidden}
+.rec-card{position:absolute;left:50%;top:50%;width:236px;height:444px;border-radius:30px;overflow:hidden;background:#15181e;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 46px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;will-change:transform;transform-origin:50% 50%;transition:none}
+.rec-card.settled{transition:transform .38s var(--ease),opacity .38s var(--ease)}
+.rec-card .rc-head{flex:none;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(255,255,255,.06)}
+.rec-card .rc-head .ic{width:34px;height:34px;flex:none}
+.rec-card .rc-head .ic svg{width:100%;height:100%;display:block}
+.rec-card .rc-head b{font-size:13.5px;font-weight:600;color:#fff;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-card .rc-body{flex:1;position:relative;overflow:hidden}
+.rec-card .rc-body .rc-app{position:absolute;inset:0}
+.rec-card .rc-body .rc-ic{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:74px;height:74px;filter:drop-shadow(0 10px 26px rgba(0,0,0,.5))}
+.rec-card .rc-body .rc-ic svg{width:100%;height:100%;display:block}
+.rec-card .rc-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.14),transparent 62%)}
+.rec-card.closing{transition:transform .3s var(--ease),opacity .3s ease;transform:translateY(-120%) scale(.8) !important;opacity:0}
 .rec-home{height:40px;padding:0 30px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;transition:background .15s}
 .rec-home:hover{background:rgba(255,255,255,.22)}
 .rec-home svg{width:16px;height:16px}
 .rec-none{color:#9aa0a6;font-size:14px;font-weight:600}
+.rec-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 30px}
+.rec-closeall{height:42px;padding:0 26px;border-radius:99px;font-size:13.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.13);border:.5px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 8px 24px rgba(0,0,0,.32),inset 0 .5px 0 rgba(255,255,255,.3);transition:background .15s,transform .15s}
+.rec-closeall:hover{background:rgba(255,255,255,.2)}
+.rec-closeall:active{transform:scale(.95)}
+.rec-closeall svg{width:15px;height:15px;margin-right:7px;vertical-align:-2.5px}
+html.portrait .rec-card{width:222px;height:420px}
 
 /* ============ STANDALONE TOP BAR (simulator opened in its own window) ============ */
 #simbar{display:none;position:fixed;top:0;left:0;right:0;height:40px;z-index:2000;background:#2b2b30;align-items:stretch;touch-action:none}
@@ -1233,10 +1251,9 @@ html.portrait .page{grid-template-columns:repeat(var(--gcols,4),1fr);grid-templa
 html.portrait .app{gap:5px}
 html.portrait .app .ic{width:var(--picon,56px);height:var(--picon,56px)}
 html.portrait .app .lb{font-size:10.5px;max-width:88px}
-html.portrait #dock{gap:10px;bottom:22px}
-html.portrait .dcell{width:60px;height:56px}
-html.portrait #dock .app .ic{width:50px;height:50px}
-html.portrait #pagedots{bottom:84px}
+html.portrait #dock{display:grid;grid-template-columns:repeat(var(--gcols,4),1fr);gap:10px;left:0;right:0;transform:none;width:auto;padding:0 2px}
+html.portrait .dcell{width:auto;height:calc(var(--picon,56px) + 26px)}
+html.portrait #dock .app .ic{width:var(--picon,56px);height:var(--picon,56px)}
 html.portrait #gest{bottom:5px;width:96px}
 html.portrait #hsrch{top:40px;width:80%;height:38px;gap:10px;padding:0 14px}
 html.portrait #hsrch span{font-size:13px}
@@ -1248,8 +1265,7 @@ html.portrait .nc-mid{flex-direction:column;padding:4px 14px 14px}
 html.portrait .nc-right{display:none}
 html.portrait .nc-left{flex:1}
 html.portrait .nc-top{padding:0 18px;font-size:13px;height:38px}
-/* recents */
-html.portrait .rec-card{width:148px;height:118px}
+/* recents: sized in the recents block above (222x420 portrait deck cards) */
 /* folders */
 html.portrait .foldapp .ic{width:52px;height:52px}
 /* app view */
@@ -1526,14 +1542,28 @@ body{font-family:'One Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif}
 #bootMark{position:absolute;left:50%;top:50%;width:170px;height:170px;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .5s ease,transform .55s cubic-bezier(.16,1,.3,1)}
 #bootMark.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #bootMark.out{opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .45s ease,transform .5s ease}
-#bootMark .bm-white{position:absolute;left:50%;top:50%;width:64px;height:64px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 26px rgba(255,255,255,.28)}
-#bootMark .bm-dot{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;opacity:0;
-  transform:translate(-50%,-50%) translate(0,0);transition:transform .75s cubic-bezier(.33,.7,.3,1),opacity .4s ease}
-#bootMark.orbit .bm-dot{opacity:1}
-#bootMark.orbit .bm-dot:nth-child(1){transform:translate(-50%,-50%) translate(74px,0)}
-#bootMark.orbit .bm-dot:nth-child(2){transform:translate(-50%,-50%) translate(-37px,-64px)}
-#bootMark.orbit .bm-dot:nth-child(3){transform:translate(-50%,-50%) translate(-37px,64px)}
-#bootMark.retid .bm-dot{opacity:1;transform:translate(-50%,-50%) translate(0,0)}
+#bootMark .bm-white{position:absolute;left:50%;top:50%;width:88px;height:88px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 30px rgba(255,255,255,.28)}
+#bootMark .bm-red{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:#e8302a;transform:translate(-50%,-50%)}
+/* the three dots live INSIDE .bm-orb, which sits under the big white circle in
+   the paint order — they slide out from behind it, orbit with the rotator,
+   then slide back behind it before the mark shrinks away */
+.bm-orb{position:absolute;inset:0}
+#bootMark.orbit .bm-orb{animation:orbOne 2.1s cubic-bezier(.42,.05,.42,.95) both}
+@keyframes orbOne{
+  0%{transform:rotate(0deg)}
+  14%{transform:rotate(0deg)}
+  86%{transform:rotate(360deg)}
+  100%{transform:rotate(360deg)}}
+.bm-orb i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;
+  transform:translate(0,0) scale(.35);opacity:0}
+#bootMark.orbit .bm-orb i{animation:dotOne 2.1s ease both}
+@keyframes dotOne{
+  0%{transform:translate(0,0) scale(.35);opacity:0}
+  12%{transform:translate(0,0) scale(.5);opacity:0}
+  26%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}
+  80%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}
+  92%{transform:translate(0,0) scale(.4);opacity:0}
+  100%{transform:translate(0,0) scale(.35);opacity:0}}
 
 /* ---------- setup wizard ---------- */
 #setup{position:absolute;inset:0;z-index:1550;background:#f4f5f8;color:#111;display:none;overflow:hidden}
@@ -1651,11 +1681,11 @@ body{font-family:'One Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif}
 #navbar button:hover{background:rgba(255,255,255,.1)}
 #navbar button:active{transform:scale(.9)}
 #navbar button svg{width:19px;height:19px}
-#gesturebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:130px;height:26px;z-index:560;touch-action:none}
+#gesturebar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:72%;height:52px;z-index:560;touch-action:none}
 #gesturebar::after{content:'';position:absolute;left:50%;top:16px;transform:translateX(-50%);width:120px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.82)}
-html.portrait #dock{bottom:66px}
+html.portrait #dock{bottom:54px}
 html.portrait #pagedots{bottom:124px}
-html.portrait #pagerwrap{bottom:140px}
+html.portrait #pagerwrap{bottom:160px}
 html.portrait #gest{display:none!important}
 html.ui-locked #navbar,html.ui-locked #gesturebar,html.ui-locked #topedge,html.ui-locked #statusbar{display:none!important}
 html.nosb #statusbar{display:none!important}
@@ -1693,21 +1723,23 @@ html.nosb #statusbar{display:none!important}
 .nc-card:hover .nc-x{opacity:1}
 .nc-x svg{width:9px;height:9px}
 #ncEmpty{text-align:center;opacity:.55;font-size:13.5px;font-weight:500;padding:26px 0}
-/* control center */
+/* control center — the tiles sit on a square unit grid: a 1-unit button is a
+   circle slightly smaller than its grid cell, a 2x1 button joins the two unit
+   circles into a pill, a 2x2 button becomes a square with circular corners */
 .cc-grid{flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;gap:10px;padding:6px 14px 4px}
-.tile{grid-column:span 2;position:relative;border-radius:24px;padding:9px 13px;display:flex;align-items:center;gap:11px;
+.tile{grid-column:span 2;position:relative;border-radius:99px;padding:9px 16px;display:flex;align-items:center;gap:11px;
   background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14);overflow:hidden;text-align:left;transition:background .18s}
 .tile:hover{background:rgba(255,255,255,.17)}
 .tile:active{filter:brightness(.92)}
-.tile .tcirc{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.24);transition:background .2s}
-.tile .tcirc svg{width:20px;height:20px;color:#fff}
+.tile .tcirc{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.24);transition:background .2s}
+.tile .tcirc svg{width:21px;height:21px;color:#fff}
 .tile.on .tcirc{background:#fff}
 .tile.on .tcirc svg{color:var(--acc,#f26a1b)}
 .tile .ttx{flex:1;min-width:0}
 .tile .ttx b{display:block;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .ttx small{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* now playing (2x2, iOS style) */
-.npbox{grid-column:span 2;grid-row:span 2;border-radius:24px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+.npbox{grid-column:span 2;grid-row:span 2;border-radius:31px;position:relative;overflow:hidden;display:flex;flex-direction:column;
   background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14);padding:12px 13px 10px;text-align:left}
 .np-art{position:absolute;right:8px;top:8px;width:58px;height:58px;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .np-art svg{width:100%;height:100%;display:block}
@@ -1725,22 +1757,29 @@ html.nosb #statusbar{display:none!important}
 .np-eq i{width:3px;border-radius:2px;background:#fff;animation:eqb 1s ease-in-out infinite}
 .np-eq i:nth-child(2){animation-delay:.25s}.np-eq i:nth-child(3){animation-delay:.5s}
 @keyframes eqb{0%,100%{height:4px}50%{height:13px}}
-/* vertical sliders (1 wide, 2 tall) */
-.vslider{grid-column:span 1;grid-row:span 2;border-radius:24px;position:relative;overflow:hidden;touch-action:none;cursor:pointer;
-  background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14)}
-.vslider .vfill{position:absolute;left:0;right:0;bottom:0;background:var(--acc,#f26a1b);border-radius:24px;transition:height .05s linear}
-.vslider .vlogo{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.26);z-index:3;color:rgba(255,255,255,.92)}
-.vslider.lit .vlogo{background:#fff;color:var(--acc,#f26a1b)}
-.vslider .vlogo svg{width:17px;height:17px}
+/* vertical sliders (1 wide, 2 tall) — full liquid glass: glass track, brighter
+   glass fill, solid icon that grays out while it is under the fill */
+.vslider{grid-column:span 1;grid-row:span 2;border-radius:99px;position:relative;overflow:hidden;touch-action:none;cursor:pointer;
+  background:rgba(255,255,255,.10);border:.5px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}
+.vslider .vfill{position:absolute;left:0;right:0;bottom:0;border-radius:99px;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.26));
+  border:.5px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 14px rgba(255,255,255,.10);
+  transition:height .05s linear}
+.vslider .vlogo{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;z-index:3;color:var(--acc,#f26a1b);
+  transition:color .25s;filter:drop-shadow(0 1px 5px rgba(0,0,0,.3))}
+.vslider.sub .vlogo{color:#aab0ba}
+.vslider .vlogo svg{width:24px;height:24px}
 /* ringer + data row */
 .cc-mid{flex:none;display:flex;gap:10px;padding:6px 14px 2px;align-items:stretch}
-.ringer{flex:none;display:flex;align-items:center;gap:3px;padding:5px 7px;border-radius:26px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14)}
+.ringer{flex:none;display:flex;align-items:center;gap:3px;padding:5px 7px;border-radius:99px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14)}
 .ringer button{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .18s}
 .ringer button svg{width:17px;height:17px;color:#fff}
 .ringer button.on{background:#fff}
 .ringer button.on svg{color:var(--acc,#f26a1b)}
-.datatile{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:26px;background:rgba(255,255,255,.12);
+.datatile{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.12);
   border:.5px solid rgba(255,255,255,.14);text-align:left;transition:background .15s}
 .datatile:hover{background:rgba(255,255,255,.17)}
 .datatile svg{width:19px;height:19px;color:#fff;flex:none}
@@ -1753,10 +1792,10 @@ html.nosb #statusbar{display:none!important}
 .cc-page{width:50%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px 6px;padding:2px 2px 6px}
 .cbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;transition:background .15s;min-height:0}
 .cbtn:hover{background:rgba(255,255,255,.08)}
-.cbtn .cb{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+.cbtn .cb{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
   background:rgba(255,255,255,.14);border:.5px solid rgba(255,255,255,.13);transition:background .2s,transform .14s}
 .cbtn:active .cb{transform:scale(.88)}
-.cbtn .cb svg{width:21px;height:21px;color:#fff}
+.cbtn .cb svg{width:22px;height:22px;color:#fff}
 .cbtn.on .cb{background:var(--acc,#f26a1b)}
 .cbtn span{font-size:10px;font-weight:500;color:rgba(255,255,255,.85);text-align:center;line-height:1.15;max-width:66px}
 .pp-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 14px}
@@ -1926,6 +1965,77 @@ html.lightui .setapp .set-search{background:#dcdcdf}
 .wp-th .wt-set svg{width:11px;height:11px;color:#fff}
 .wp-th .wt-inuse{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .wp-th.sel{border-color:#fff}
+/* wallpaper thumb with the lock-screen clock drawn on top */
+.wp-th .wt-clock{position:absolute;left:0;right:0;top:10px;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
+.wp-th .wt-clock small{font-size:5.6px;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.2px}
+.wp-th .wt-clock b{font-size:16px;font-weight:600;color:#fff;line-height:1.02;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.wp-th .wt-clock b.nocolon{letter-spacing:-1.6px}
+.wp-th.lay-stack .wt-clock b{display:block}
+/* wallpaper sets */
+.wp-setsrow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.wp-setsrow::-webkit-scrollbar{display:none}
+.wp-setcard{flex:0 0 auto;width:92px;position:relative;border-radius:20px;overflow:hidden;border:2.5px solid transparent;transition:border-color .2s,transform .15s}
+.wp-setcard:hover{transform:translateY(-2px)}
+.wp-setcard.sel{border-color:var(--acc,#f26a1b)}
+.wp-setcard canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:17px}
+.wp-setcard .ws-name{position:absolute;left:8px;right:8px;bottom:6px;font-size:10px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.wp-setcard .ws-badge{position:absolute;top:7px;left:7px;padding:2px 8px;border-radius:99px;background:var(--acc,#f26a1b);font-size:8.5px;font-weight:800;color:#fff}
+.wp-setcard .ws-del{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.wp-setcard:hover .ws-del{opacity:1}
+.wp-setcard .ws-del svg{width:8px;height:8px;color:#fff}
+.wp-setadd{flex:0 0 auto;width:92px;border-radius:20px;border:2px dashed #3a3a3c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8e8e93;font-size:10.5px;font-weight:700;aspect-ratio:9/16;transition:border-color .2s,color .2s}
+.wp-setadd:hover{border-color:var(--acc,#f26a1b);color:#fff}
+.wp-setadd svg{width:20px;height:20px}
+.wp-setadd span{color:inherit}
+.wp-setslabel{display:flex;align-items:baseline;justify-content:space-between;margin:18px 6px 8px}
+.wp-setslabel b{font-size:15px;font-weight:800}
+.wp-setslabel small{font-size:11.5px;color:#8e8e93;font-weight:600}
+.wp-editbtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;border-radius:99px;margin:16px 0 4px;
+  background:var(--acc,#f26a1b);color:#fff;font-size:14.5px;font-weight:700;box-shadow:0 8px 22px rgba(242,106,27,.32);transition:transform .15s}
+.wp-editbtn:hover{transform:translateY(-1px)}
+.wp-editbtn:active{transform:scale(.97)}
+.wp-editbtn svg{width:17px;height:17px}
+/* wallpaper edit page */
+.wpe-sec{margin-top:22px}
+.wpe-sec > b{display:block;font-size:13px;font-weight:800;color:#8e8e93;margin:0 4px 8px;letter-spacing:.04em;text-transform:uppercase}
+.wpe-prev{border-radius:22px;overflow:hidden;position:relative;background:#1c1c1e;aspect-ratio:9/15.6}
+.wpe-prev canvas{position:absolute;inset:0;width:100%;height:100%}
+.wpe-prev .wp-lay{position:absolute;inset:0}
+.wpe-prev .wp-status{position:absolute;top:7px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:7.5px;font-weight:700;color:#fff}
+.wpe-prev .wp-status .r{display:flex;align-items:center;gap:3px}
+.wpe-prev .wp-status svg{width:8px;height:8px}
+.wpe-clockwrap{position:relative;margin-top:24px;padding:7px 22px;border-radius:26px}
+.wpe-clockwrap.glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.wpe-clockwrap.solid{background:rgba(12,13,18,.74);border:1px solid rgba(255,255,255,.07)}
+.wpe-clock{display:flex;align-items:baseline;justify-content:center;font-weight:600;color:#fff;line-height:.94;font-family:var(--lkfont,'Segoe UI',sans-serif);transform:scaleY(var(--lkstretch,1));transform-origin:50% 50%}
+.wpe-clock b{font-size:52px;font-weight:600;letter-spacing:var(--lktrack,0)}
+.wpe-clock .lk-colon{font-size:44px;opacity:.92;padding:0 2px}
+.wpe-clock .lk-ampm{font-size:13px;opacity:.82;margin-left:6px;font-weight:600;letter-spacing:1px}
+.wpe-date{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:600;color:#fff}
+.wpe-lockico{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.wpe-lockico svg{width:12px;height:12px;color:#fff}
+.wpe-mini{position:absolute;left:0;right:0;top:44px;bottom:38px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min-content;align-content:start;justify-items:center;gap:10px 0;padding:0 8px}
+.wpe-mini .mi{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wpe-mini .mi svg{width:19px;height:19px}
+.wpe-mini .mi i{width:17px;height:3px;border-radius:99px;background:rgba(255,255,255,.75)}
+.wpe-dock{position:absolute;left:8px;right:8px;bottom:8px;height:30px;border-radius:14px;background:rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-around}
+.wpe-dock svg{width:17px;height:17px}
+.wpe-aod{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+.wpe-aod small{margin-top:17%;font-size:8px;font-weight:600;color:rgba(255,255,255,.7)}
+.wpe-aod b{font-size:34px;font-weight:600;color:#fff;line-height:1.06;margin-top:2px}
+.wpe-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.wpe-thumbs::-webkit-scrollbar{display:none}
+.wpe-th{flex:0 0 auto;width:58px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;border:2px solid transparent;transition:transform .15s,border-color .2s}
+.wpe-th:hover{transform:translateY(-2px)}
+.wpe-th canvas{width:100%;height:100%;display:block}
+.wpe-th.sel{border-color:var(--acc,#f26a1b)}
+.wpe-th.wpe-album{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#1c1c1e;color:#8e8e93;font-size:9px;font-weight:700}
+.wpe-th.wpe-album svg{width:18px;height:18px}
+.wpe-savebar{display:flex;gap:10px;margin:22px 0 8px}
+.wpe-save{flex:1;height:50px;border-radius:99px;background:var(--acc,#f26a1b);color:#fff;font-size:14.5px;font-weight:700;box-shadow:0 8px 22px rgba(242,106,27,.32);transition:transform .15s}
+.wpe-save.ghost{flex:0 0 auto;padding:0 22px;background:#2c2c2e;box-shadow:none;color:#fff}
+.wpe-save:hover{transform:translateY(-1px)}
+.wpe-save:active{transform:scale(.97)}
 /* icons page */
 .icprev{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px;border-radius:22px;background:#1c1c1e;margin-top:12px;position:relative;overflow:hidden}
 .icprev::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--acc,#f26a1b) 34%,transparent),transparent 62%)}
@@ -2153,7 +2263,7 @@ html.lightui .setapp .set-search{background:#dcdcdf}
   <div id="boot" aria-hidden="true">
     <img id="bootLogo" alt="">
     <img id="bootBottom" alt="Powered by Android" draggable="false">
-    <div id="bootMark"><div class="bm-white"></div><i class="bm-dot"></i><i class="bm-dot"></i><i class="bm-dot"></i></div>
+    <div id="bootMark"><div class="bm-orb"><i style="--dx:80px;--dy:0px"></i><i style="--dx:-40px;--dy:-69px"></i><i style="--dx:-40px;--dy:69px"></i></div><div class="bm-white"></div><div class="bm-red"></div></div>
   </div>
 </div>
 
@@ -2744,6 +2854,8 @@ const DELTA_FILE = { name: 'Delta-2.727.1199-02.apk', size: '210 MB' };
 /* every mock file downloaded from a browser lands here (also feeds the Files app) */
 const DLFILES = [
   { name: 'Android Update.apk', size: '99.84 kB', date: 'Aug 3', app: null },
+  { name: 'MuMuStore.apk',      size: '46 MB',    date: 'Aug 3', app: { id: 'store' } },
+  { name: 'AppCloner.apk',       size: '12 MB',    date: 'Aug 3', app: { id: 'cloner' } },
   { name: 'app-release.apk',    size: '1.14 GB',  date: 'Sep 7', app: null },
   { name: 'shopping-list.txt',  size: '1.2 kB',   date: 'May 30', app: null }
 ];
@@ -2774,6 +2886,9 @@ const BASE = [
   { id: 'store',  name: 'MuMu Store' },
   { id: 'cloner', name: 'App Cloner' }
 ];
+/* not installed by default anymore — both ship as installable APKs in the
+   Files app (Download folder) instead of sitting on the home screen */
+const APK_FILE_APPS = { 'MuMuStore.apk': { id: 'store' }, 'AppCloner.apk': { id: 'cloner' } };
 const DOCK_BASE = [
   { id: 'settings', name: 'Settings' },
   { id: 'gallery',  name: 'Gallery' },
@@ -2795,8 +2910,9 @@ const GADGETS = [
 function gadgetsFolder(){ return { fid: 'gadgets', name: 'Gadgets', apps: GADGETS.filter(a => a.id !== 'g-playstore' && a.id !== 'g-chrome') }; }
 const REG = {};
 [...BASE, ...DOCK_BASE, ...GADGETS].forEach(a => REG[a.id] = a);
-/* default apps can't be uninstalled */
-const PROTECTED = new Set([...BASE, ...DOCK_BASE, ...GADGETS].map(a => a.id));
+/* default apps can't be uninstalled — MuMu Store and App Cloner are NOT
+   protected anymore: they arrive as APKs and can be removed/reinstalled */
+const PROTECTED = new Set([...DOCK_BASE, ...GADGETS].map(a => a.id));
 /* installed apps may use a different icon than the store listing (e.g. Minecraft) */
 const ICON_FIXES = { 'gd-subzero': SUBZERO_ICON, 'gd-meltdown': MELTDOWN_ICON, 'subway': SUBWAY_ICON, 'pvz2': PVZ2_ICON, 'clusterduck': CLUSTERDUCK_ICON,
   'minecraft': 'https://www.nocookie.net/logopedia/images/0/0f/Minecraft_Bedrock_2023.svg/revision/latest/scale-to-width-down/250?cb=20230920113315' };
@@ -2906,7 +3022,7 @@ let pages = [new Array(slotsPerPage()).fill(null)];
 let dockSlots = new Array(4).fill(null);
 let newBadges = new Set();
 let pageIdx = 0;
-pages[0][0] = BASE[0]; pages[0][1] = BASE[1]; pages[0][2] = REG['g-playstore']; pages[0][3] = REG['g-chrome']; pages[0][4] = gadgetsFolder();
+pages[0][0] = REG['g-playstore']; pages[0][1] = REG['g-chrome']; pages[0][2] = gadgetsFolder();
 DOCK_BASE.forEach((a, i) => dockSlots[i] = a);
 
 let setAccount = null;   /* signed-in Google account (settings app) */
@@ -4178,39 +4294,146 @@ function navRecents(){
   if (recOpen){ closeRecents(); return; }
   const ov = document.createElement('div');
   ov.className = 'recov';
-  const title = document.createElement('span');
-  title.className = 'rec-title';
-  title.textContent = 'Recent apps';
-  const row = document.createElement('div');
-  row.className = 'rec-row';
-  if (!openTabs.length){
+  /* the deck: the current app sits at the front, older apps behind it —
+     smaller and slightly to the left. Drag sideways to cycle through the
+     apps, swipe a card up to close it. */
+  const deck = document.createElement('div');
+  deck.className = 'rec-deck';
+  const foot = document.createElement('div');
+  foot.className = 'rec-foot';
+  let pos = 0;                       /* focused card index (front of the deck) */
+  let cards = [];
+  const STEP = 132;
+  const order = (() => {
+    const cur = openTabs.filter(t => t.id === curView);
+    const rest = openTabs.filter(t => t.id !== curView).reverse();
+    return [...cur, ...rest];
+  })();
+  function layout(animate){
+    cards.forEach((c, i) => {
+      const off = pos - i;
+      const abs = Math.abs(off);
+      c.classList.toggle('settled', !!animate);
+      const lift = (c._liftY || 0);
+      c.style.transform = `translate(-50%,-50%) translate(${off * STEP + (c._liftX || 0)}px,${lift + Math.min(18, abs * 7)}px) scale(${Math.max(.5, .88 - abs * .11)})`;
+      c.style.opacity = String(Math.max(0, 1 - abs * .22));
+      c.style.zIndex = String(100 - Math.round(abs * 10));
+      c.style.pointerEvents = abs < 1.6 ? '' : 'none';
+    });
+  }
+  function closeCard(card, i){
+    if (card._closing) return;
+    card._closing = true;
+    card.classList.add('closing');
+    const id = card.dataset.id;
+    const wasCur = id === curView;
+    const k = cards.indexOf(card);
+    if (k > -1) cards.splice(k, 1);
+    const oi = openTabs.findIndex(t => t.id === id);
+    if (oi > -1) openTabs.splice(oi, 1);
+    if (wasCur){ showView('home'); }
+    setTimeout(() => card.remove(), 320);
+    pos = Math.max(0, Math.min(cards.length - 1, Math.round(pos > i ? pos - 1 : pos)));
+    if (!cards.length){ setTimeout(() => { if (recOpen) closeRecents(); }, 340); return; }
+    layout(true);
+  }
+  if (!order.length){
     const p = document.createElement('span');
     p.className = 'rec-none';
     p.textContent = 'No recent apps';
-    row.appendChild(p);
-  } else openTabs.forEach(t => {
-    const card = document.createElement('button');
-    card.className = 'rec-card';
-    card.innerHTML = `<span class="ic">${t.icon}</span><span class="nm"></span><span class="rec-x" role="button" aria-label="Close ${t.name}">${CH_X}</span>`;
-    card.querySelector('.nm').textContent = t.name;
-    card.addEventListener('click', e => {
-      if (e.target.closest('.rec-x')){ closeRecents(); closeAppView(t.id); return; }
-      closeRecents();
-      showView(t.id);
-      notifyOpen(t.id);
+    deck.appendChild(p);
+  } else {
+    order.forEach((t, i) => {
+      const card = document.createElement('button');
+      card.className = 'rec-card';
+      card.dataset.id = t.id;
+      card.innerHTML = `
+        <span class="rc-head"><span class="ic">${t.icon}</span><b></b></span>
+        <span class="rc-body"><span class="rc-glow"></span><span class="rc-ic">${t.icon}</span></span>`;
+      card.querySelector('b').textContent = t.name;
+      card._liftX = 0; card._liftY = 0;
+      card.addEventListener('click', e => {
+        if (deck._moved) return;
+        if (Math.abs(pos - i) < .5){
+          closeRecents();
+          showView(t.id);
+          notifyOpen(t.id);
+        } else {
+          pos = i;
+          layout(true);
+        }
+      });
+      cards.push(card);
+      deck.appendChild(card);
     });
-    row.appendChild(card);
+    /* drag: horizontal cycles the deck, vertical (up) lifts + closes */
+    let x0 = 0, y0 = 0, mode = null, lastX = 0, base = 0;
+    deck.addEventListener('pointerdown', e => {
+      x0 = lastX = e.clientX; y0 = e.clientY;
+      mode = null; deck._moved = false; base = pos;
+      try { deck.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    deck.addEventListener('pointermove', e => {
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (mode === null && (Math.abs(dx) > 10 || dy < -14)) mode = dy < -14 && Math.abs(dx) < 18 ? 'up' : 'x';
+      if (mode === 'x'){
+        if (Math.abs(e.clientX - x0) > 10) deck._moved = true;
+        pos = Math.max(0, Math.min(cards.length - 1, base - (e.clientX - x0) / STEP));
+        cards.forEach(c => { c._liftX = 0; c._liftY = 0; });
+        layout(false);
+      } else if (mode === 'up'){
+        const idx = Math.round(pos);
+        const card = cards[idx];
+        if (card){
+          deck._moved = true;
+          card._liftY = Math.min(0, dy);
+          card._liftX = 0;
+          layout(false);
+        }
+      }
+    });
+    const end = e => {
+      if (mode === 'x'){
+        pos = Math.max(0, Math.min(cards.length - 1, Math.round(pos)));
+        cards.forEach(c => { c._liftX = 0; c._liftY = 0; });
+        layout(true);
+      } else if (mode === 'up'){
+        const idx = Math.round(pos);
+        const card = cards[idx];
+        const dy = e.clientY - y0;
+        if (card && dy < -70) closeCard(card, idx);
+        else { if (card){ card._liftY = 0; } layout(true); }
+      }
+      mode = null;
+      setTimeout(() => { if (deck) deck._moved = false; }, 60);
+    };
+    deck.addEventListener('pointerup', end);
+    deck.addEventListener('pointercancel', end);
+    layout(false);
+    requestAnimationFrame(() => layout(true));
+  }
+  const closeAll = document.createElement('button');
+  closeAll.className = 'rec-closeall';
+  closeAll.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M9 5V3.6A1.6 1.6 0 0 1 10.6 2h2.8A1.6 1.6 0 0 1 15 3.6V5M4 10h16M9.5 9v2M9.5 13.5v2.5M14.5 9v2M14.5 13.5v2.5"/></svg>Close all`;
+  closeAll.addEventListener('click', () => {
+    [...openTabs].forEach(t => { const i = openTabs.indexOf(t); if (i > -1) openTabs.splice(i, 1); });
+    activeApps.clear();
+    showView('home');
+    closeRecents();
+    toastNow('All apps closed');
   });
-  const home = document.createElement('button');
-  home.className = 'rec-home';
-  home.innerHTML = `${CH_HOME}<span>Home</span>`;
-  home.addEventListener('click', () => { closeRecents(); navHome(); });
-  ov.append(title, row, home);
-  ov.addEventListener('click', e => { if (e.target === ov) closeRecents(); });
+  foot.appendChild(closeAll);
+  ov.append(deck, foot);
+  ov.addEventListener('pointerdown', e => { if (e.target === ov) closeRecents(); }, true);
   uiEl.appendChild(ov);
   recOpen = ov;
+  /* zoom the app the player is in out slightly behind the overlay */
+  if (curView !== 'home') document.documentElement.classList.add('reczoom');
 }
-function closeRecents(){ if (recOpen){ recOpen.remove(); recOpen = null; } }
+function closeRecents(){
+  if (recOpen){ recOpen.remove(); recOpen = null; }
+  document.documentElement.classList.remove('reczoom');
+}
 function navAction(a){
   if (a === 'back') navBack();
   else if (a === 'home') navHome();
@@ -5779,6 +6002,9 @@ function buildDownloadsPage(){
 }
 function openAppInstall(app){
   if (avEl.hidden || document.querySelector('.inst-ovl')) return;
+  /* APK entries hand a bare {id} — swap it for the full app object so the
+     dialog shows the real name + icon and the home screen gets a real app */
+  if (app && app.id && !app.name){ const full = appById(app.id); if (full) app = full; }
   const ov = document.createElement('div');
   ov.className = 'inst-ovl';
   ov.innerHTML = `
@@ -5878,6 +6104,18 @@ function openAppInstall(app){
         bar.remove();
         showHead(app.name);
         mid(`${app.name} was installed.`);
+        /* the app lands on the home screen the moment the install finishes —
+           OK just dismisses the dialog, OPEN also launches it */
+        let inst = installed.find(a => a.id === app.id);
+        if (!inst){
+          inst = { ...app };
+          installed.push(inst);
+          newBadges.add(app.id);
+          const slot = firstEmptySlot();
+          pages[slot.page][slot.idx] = inst;
+          persistDev();
+          renderHome();
+        }
         btns.innerHTML = `
           <button class="inst-btn" data-b="ok">OK</button>
           <button class="inst-btn" data-b="open">OPEN</button>`;
@@ -5885,16 +6123,6 @@ function openAppInstall(app){
         btns.querySelector('[data-b="open"]').addEventListener('click', () => {
           const r = ov.querySelector('.inst-ic').getBoundingClientRect();
           kill();
-          let inst = installed.find(a => a.id === app.id);
-          if (!inst){
-            inst = { ...app };
-            installed.push(inst);
-            newBadges.add(app.id);
-            const slot = firstEmptySlot();
-            pages[slot.page][slot.idx] = inst;
-            persistDev();
-            renderHome();
-          }
           openAppFromRect(inst, r);
         });
       }, 1000);
@@ -9446,21 +9674,69 @@ function wallpaperPickerContent(){
   w.querySelector('[data-a="device"]').addEventListener('click', () => showWallPreviewPage(null));
   return w;
 }
-/* page: full home-screen preview with the candidate wallpaper + checkmark */
+/* page: portrait phone preview of the candidate wallpaper — switchable between
+   the lock screen (with its clock) and the home screen, then "set as" */
 function showWallPreviewPage(src){
   wpGo(wallpaperPreviewContent(src), 'preview');
 }
 function wallpaperPreviewContent(src){
   const w = document.createElement('div');
+  const t = lkClockStr();
   w.innerHTML = `
-    <div class="wp-prevwrap">
-      <div class="wpscale"></div>
-      <button class="wp-check" aria-label="Set wallpaper">${WP_CHECK_IC}</button>
-    </div>`;
-  const hp = buildHomePreviewEl();
-  w.querySelector('.wpscale').appendChild(hp);
-  paintWallLayer(hp.querySelector('.wallcv'), src);
-  w.querySelector('.wp-check').addEventListener('click', () => openSetWallpaperMenu(src));
+    <div class="wp-settitle" style="margin:2px 4px 12px;font-size:14px;font-weight:700">Preview</div>`;
+  const prev = document.createElement('div');
+  prev.className = 'wpe-prev';
+  prev.innerHTML = '<canvas></canvas><div class="wp-lay"></div>';
+  w.appendChild(prev);
+  const seg = document.createElement('div');
+  seg.className = 'lk-chiprow';
+  seg.style.marginTop = '12px';
+  let mode = 'lock';
+  const chips = [['lock', 'Lock screen'], ['home', 'Home screen']];
+  chips.forEach(([id, name]) => {
+    const c = document.createElement('button');
+    c.className = 'lk-chip' + (mode === id ? ' sel' : '');
+    c.textContent = name;
+    c.addEventListener('click', () => { mode = id; [...seg.children].forEach(x => x.classList.toggle('sel', x === c)); paint(); });
+    seg.appendChild(c);
+  });
+  w.appendChild(seg);
+  const wpSB = `<div class="wp-status"><span>${t.h}:${t.m}</span><span class="r">
+    <svg viewBox="0 0 25 17"><path d="M12.5 16.5 L2.8 3.15 A16.5 16.5 0 0 1 22.2 3.15 Z" fill="#fff"/></svg>
+    <svg viewBox="0 0 25 17"><path d="M2.6 16.2 H15.2 V3.6 Z" fill="#fff"/></svg>
+    <svg viewBox="0 0 13 17"><rect x="4.8" y="0.5" width="3.4" height="2.4" rx="1" fill="#fff"/><rect x="2.6" y="3.4" width="7.8" height="13.1" rx="2.4" fill="#fff"/></svg>
+  </span></div>`;
+  function paint(){
+    const cvs = prev.querySelector('canvas');
+    cvs.width = 190; cvs.height = 330;
+    paintWallLayer(cvs, src);
+    if (mode === 'lock'){
+      const clock = PH.lockLayout === 'stack'
+        ? `<b>${t.h}</b><b>${t.m}</b>`
+        : PH.lockLayout === 'compact'
+        ? `<b style="letter-spacing:-3px">${t.h}${t.m}</b>`
+        : `<b>${t.h}</b><span class="lk-colon">:</span><b>${t.m}</b>`;
+      prev.querySelector('.wp-lay').innerHTML = `${wpSB}
+        <span class="wpe-date">${lkDateStr()}</span>
+        <div class="wpe-clockwrap ${PH.lockFx}" style="margin:54px auto 0;max-width:156px">
+          <div class="wpe-clock" style="--lkfont:${PH_FONTS[PH.lockFont].css};--lkstretch:${PH.lockStretch};--lktrack:${PH.lockLayout === 'compact' ? '-2px' : '0'}">${clock}<span class="lk-ampm">${t.ap}</span></div>
+        </div>
+        <span class="wpe-lockico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>`;
+    } else {
+      const apps = (pages[0] || []).filter(Boolean).slice(0, 8);
+      const dockApps = dockSlots.filter(Boolean).slice(0, 4);
+      prev.querySelector('.wp-lay').innerHTML = `${wpSB}
+        <div class="wpe-mini">${apps.map(s => `<span class="mi">${s.fid ? folderIconSVG(s) : appIconSVG(s)}<i></i></span>`).join('')}</div>
+        <div class="wpe-dock">${dockApps.map(s => s.fid ? folderIconSVG(s) : appIconSVG(s)).join('')}</div>`;
+    }
+  }
+  paint();
+  const btn = document.createElement('button');
+  btn.className = 'wpe-save';
+  btn.style.marginTop = '16px';
+  btn.textContent = 'Set wallpaper';
+  btn.addEventListener('click', () => openSetWallpaperMenu(src));
+  w.appendChild(btn);
   return w;
 }
 function openSetWallpaperMenu(src){
@@ -10011,6 +10287,98 @@ tick(); setInterval(tick, 5000);
 uiEl.classList.add('ready');
 setTimeout(startPhone, 0);
 
+/* the factory default wallpaper: the embedded ColorOS-17 portrait image
+   (window.A.wallpaper). The painted landscape scene stays as the offline
+   fallback — null now means "default image", never the landscape scene. */
+const DEFAULT_WALL_URL = (window.A && window.A.wallpaper) || null;
+const defaultWallImg = (() => {
+  if (!DEFAULT_WALL_URL) return null;
+  const im = new Image();
+  im.src = DEFAULT_WALL_URL;
+  return im;
+})();
+function paintDefaultWall(g, W, H, cv2){
+  const cover = im => {
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const k = Math.max(W / iw, H / ih);
+    g.clearRect(0, 0, W, H);
+    g.drawImage(im, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+  };
+  if (defaultWallImg && defaultWallImg.complete && defaultWallImg.naturalWidth){ cover(defaultWallImg); return; }
+  paintWall(g, W, H);
+  if (defaultWallImg) defaultWallImg.onload = () => { if (!cv2 || cv2.isConnected) cover(defaultWallImg); };
+}
+
+/* ================================================================
+   PHONE SHELL — state, notifications, battery, status bar
+   ================================================================ */
+const PH_DEF = {
+  user: '', setupDone: false, firstBoot: true,
+  sec: null,                /* {pin:'1234'} | {pattern:'0123'} | null */
+  volume: .6, ringer: 'sound', batt: 52,
+  bright: 1, btOn: true,
+  hideBar: false, showLock: true, showBoot: true,
+  nav: 'buttons',
+  lockFx: 'glass', lockFont: 0, lockLayout: 'inline', lockStretch: 1, aod: true, aodStyle: 'full',
+  uiFont: 0, uiWeight: 500,
+  sets: [], setIdx: 0,          /* wallpaper sets (Wallpapers page) */
+  notifs: [],
+  np: { i: 0, playing: false, t: 0 },
+  flashlight: false, hotspot: false, dnd: false, powersave: false, autoRotate: true,
+  loc: false, nfc: true, sync: true, invert: false, ambient: false, timeout: false, reading: false, kids: false, onehand: false, nearby: false, cast: false
+};
+let PH = JSON.parse(JSON.stringify(PH_DEF));
+const PHKEY = 'cosphone.v1';
+/* ---- storage that keeps saving even when localStorage is blocked
+       (private mode, sandboxed preview, blocked cookies): falls back to
+       document.cookie first, then to an in-memory copy ---- */
+const Store2 = (() => {
+  const mem = {};
+  let lsOK = false;
+  try { const k = '__t' + Date.now(); localStorage.setItem(k, '1'); localStorage.removeItem(k); lsOK = true; } catch (e) {}
+  const ckEsc = s => encodeURIComponent(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const cGet = k => {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + ckEsc(k) + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) { return null; }
+  };
+  const cSet = (k, v) => {
+    try { document.cookie = encodeURIComponent(k) + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
+  };
+  return {
+    get(k){
+      if (lsOK){ try { const v = localStorage.getItem(k); if (v != null) return v; } catch (e) {} }
+      const c = cGet(k);
+      if (c != null) return c;
+      return (k in mem) ? mem[k] : null;
+    },
+    set(k, v){
+      mem[k] = v;
+      if (lsOK){ try { localStorage.setItem(k, v); } catch (e) {} }
+      if (v != null && String(v).length < 3800) cSet(k, v);
+    },
+    remove(k){
+      delete mem[k];
+      if (lsOK){ try { localStorage.removeItem(k); } catch (e) {} }
+      try { document.cookie = encodeURIComponent(k) + '=; path=/; max-age=0'; } catch (e) {}
+    }
+  };
+})();
+(function loadPH(){
+  try {
+    const raw = JSON.parse(Store2.get(PHKEY));
+    if (raw && typeof raw === 'object') PH = Object.assign(JSON.parse(JSON.stringify(PH_DEF)), raw);
+  } catch (e) {}
+})();
+function savePH(){
+  try { Store2.set(PHKEY, JSON.stringify(PH)); } catch (e) {}
+}
+/* final flush so nothing is lost when the tab/app goes away */
+function flushAll(){ savePH(); persistDev(); }
+addEventListener('pagehide', flushAll);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+
 /* ============ init ============ */
 applyTheme();
 applyFontScale();
@@ -10174,34 +10542,6 @@ addEventListener('keydown', e => {
   e.preventDefault();
   navHome();
 });
-/* ================================================================
-   PHONE SHELL — state, notifications, battery, status bar
-   ================================================================ */
-const PH_DEF = {
-  user: '', setupDone: false, firstBoot: true,
-  sec: null,                /* {pin:'1234'} | {pattern:'0123'} | null */
-  volume: .6, ringer: 'sound', batt: 52,
-  bright: 1, btOn: true,
-  hideBar: false, showLock: true, showBoot: true,
-  nav: 'buttons',
-  lockFx: 'glass', lockFont: 0, lockLayout: 'inline', lockStretch: 1, aod: true, aodStyle: 'full',
-  uiFont: 0, uiWeight: 500,
-  notifs: [],
-  np: { i: 0, playing: false, t: 0 },
-  flashlight: false, hotspot: false, dnd: false, powersave: false, autoRotate: true,
-  loc: false, nfc: true, sync: true, invert: false, ambient: false, timeout: false, reading: false, kids: false, onehand: false, nearby: false, cast: false
-};
-let PH = JSON.parse(JSON.stringify(PH_DEF));
-const PHKEY = 'cosphone.v1';
-(function loadPH(){
-  try {
-    const raw = JSON.parse(localStorage.getItem(PHKEY));
-    if (raw && typeof raw === 'object') PH = Object.assign(JSON.parse(JSON.stringify(PH_DEF)), raw);
-  } catch (e) {}
-})();
-function savePH(){
-  try { localStorage.setItem(PHKEY, JSON.stringify(PH)); } catch (e) {}
-}
 const PH_FONTS = [
   { label: 'One Sans',  css: "'One Sans','Poppins','Segoe UI',system-ui,sans-serif" },
   { label: 'One Serif', css: "'One Serif','Roboto Slab',Georgia,serif" },
@@ -10491,17 +10831,16 @@ function paintNPArt(){
   if (a) a.innerHTML = npArt(NP_TRACKS[PH.np.i]);
 }
 function paintSliders(){
-  const b = document.getElementById('tBright');
-  if (b){
-    const f = (brightVal - 0.25) / 0.75;
-    b.querySelector('.vfill').style.height = (f * 100).toFixed(1) + '%';
-    b.classList.toggle('lit', f > .12);
-  }
-  const v = document.getElementById('tVol');
-  if (v){
-    v.querySelector('.vfill').style.height = (PH.volume * 100).toFixed(1) + '%';
-    v.classList.toggle('lit', PH.volume > .1);
-  }
+  /* the icon sits at the bottom of the slider: solid accent color while the
+     glass fill has not reached it, gray once the level is inside the icon */
+  const paint = (el, level) => {
+    if (!el) return;
+    el.querySelector('.vfill').style.height = (level * 100).toFixed(1) + '%';
+    const h = el.offsetHeight || 134;
+    el.classList.toggle('sub', level * h >= 44);   /* fill reached into the icon */
+  };
+  paint(document.getElementById('tBright'), (brightVal - 0.25) / 0.75);
+  paint(document.getElementById('tVol'), PH.volume);
 }
 function syncCC(){
   const w = document.getElementById('tWifi');
@@ -11244,13 +11583,13 @@ function runBoot(){
     if (b) b.classList.add('out');
     logo.classList.remove('in'); logo.classList.add('out');
   });
-  /* the three dots rise out of the big circle, orbit once, then sink back
-     behind it before the mark shrinks away */
-  T(4250, () => { mark.classList.add('in'); });
-  T(5050, () => { mark.classList.add('orbit'); });
-  T(7550, () => { mark.classList.remove('orbit'); mark.classList.add('retid'); });
-  T(8450, () => { mark.classList.remove('retid'); mark.classList.add('out'); });
-  T(9150, () => {
+  /* the three dots rise out from behind the big white circle, orbit it once,
+     then slide back behind it before the mark shrinks away */
+  T(4300, () => { mark.classList.add('in'); });
+  T(5000, () => { mark.classList.add('orbit'); });
+  T(7350, () => { mark.classList.remove('orbit'); });   /* dots have settled behind the circle by now */
+  T(7600, () => { mark.classList.remove('in'); mark.classList.add('out'); });
+  T(8300, () => {
     bootEl.classList.remove('in');
     setTimeout(() => { bootEl.style.display = 'none'; }, 650);
     document.documentElement.classList.remove('ui-locked');
@@ -11310,20 +11649,79 @@ function doPhoneRecents(){
   closePhonePanels();
   navRecents();
 }
-/* gesture bar: swipe up = home, swipe up & hold = recents */
+/* gesture bar: swipe up = home, swipe up & hold = recents.
+   The bar is a tall zone above the system edge, so on iOS the swipe works
+   without leaving the PWA — leaving the PWA needs a second swipe from the
+   very bottom (or the hint toast once the phone is already at home). */
+function phoneAtIdleHome(){
+  return curView === 'home' && !panelOpen && !recOpen && !folderOpen && !hsOpen && !lockOn;
+}
 (function wireGestureBar(){
   const gb = document.getElementById('gesturebar');
   let sy = 0, sx = 0, t0 = 0, moved = false;
-  gb.addEventListener('pointerdown', e => { sy = e.clientY; sx = e.clientX; t0 = Date.now(); moved = false; });
+  gb.addEventListener('pointerdown', e => {
+    sy = e.clientY; sx = e.clientX; t0 = Date.now(); moved = false;
+    /* capture so the swipe keeps tracking even after the finger leaves the
+       (small) bar — without this the gesture dies the moment it moves up */
+    try { gb.setPointerCapture(e.pointerId); } catch (err) {}
+  });
   gb.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 12) moved = true; });
   gb.addEventListener('pointerup', e => {
     const dy = sy - e.clientY;
     if (dy > 46){
       const held = (Date.now() - t0) > 420;
-      if (held && moved) doPhoneRecents(); else doPhoneHome();
+      if (held && moved) doPhoneRecents();
+      else if (phoneAtIdleHome()) toastNow('Swipe up again to leave the app');
+      else doPhoneHome();
     }
   });
+  /* the whole bottom strip (dots + dock + below) doubles as a wide swipe-up
+     zone: swipe up from any dock icon = home, a plain tap still opens the app.
+     Captured on #ui so the moves keep arriving without stealing any clicks. */
+  (function wireDockSwipe(){
+    const zoneH = 150;
+    let dsy = 0, dsx = 0, active = false;
+    uiEl.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || lockOn || !PH.setupDone) return;
+      const r = uiEl.getBoundingClientRect();
+      const k = uiEl.offsetHeight ? r.height / uiEl.offsetHeight : 1;
+      const localY = (e.clientY - r.top) / k;
+      if (localY < uiEl.offsetHeight - zoneH) return;   /* only the bottom strip */
+      dsy = e.clientY; dsx = e.clientX; active = true;
+    }, true);
+    uiEl.addEventListener('pointermove', e => {
+      if (!active) return;
+      const dy = dsy - e.clientY;
+      if (dy > 46){
+        active = false;
+        suppressClick = true;
+        setTimeout(() => suppressClick = false, 450);
+        doPhoneHome();
+      } else if (Math.abs(e.clientX - dsx) > 18){ active = false; }
+    }, true);
+    const stop = () => { active = false; };
+    uiEl.addEventListener('pointerup', stop, true);
+    uiEl.addEventListener('pointercancel', stop, true);
+  })();
 })();
+/* keep stray touches from scrolling / rubber-banding the page inside the PWA */
+document.addEventListener('touchmove', e => {
+  if (lockOn || recOpen || e.target.closest('.nc-list,.fa-body,.gal-grid,.set-content,.wpv-scroll,.ch-view,.ch-panel,.hs-list,.set-left') ) return;
+  if (e.target.closest('.panel,.recov,#gesturebar,#dock,#lock,#setup')) e.preventDefault();
+}, { passive: false });
+/* iOS Safari sometimes ignores user-scalable=no — block double-tap zoom and
+   pinch manually so the player never zooms the phone UI by accident */
+document.addEventListener('gesturestart', e => e.preventDefault());
+let __lastTap = 0;
+document.addEventListener('touchend', e => {
+  if (e.touches.length) return;
+  const now = Date.now();
+  if (now - __lastTap < 320 && !e.target.closest('input,textarea')) e.preventDefault();
+  __lastTap = now;
+}, { passive: false });
+document.addEventListener('dblclick', e => {
+  if (!e.target.closest('input,textarea')) e.preventDefault();
+});
 /* Escape also works like the back button */
 addEventListener('keydown', e => {
   if (e.key !== 'Escape' || lockOn) return;
@@ -11335,29 +11733,12 @@ addEventListener('keydown', e => {
    ================================================================ */
 var iconTheme = 'classic';
 var iconSizeK = 1;
-function _fluxId(){ return 'fx' + (++_uid); }
-function fluxGlyphIcon(glyph){
-  const g = _fluxId();
-  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accB,#f6a45c)"/><stop offset="1" stop-color="var(--acc,#f26a1b)"/></linearGradient></defs>` +
-    `<rect x="3" y="3" width="58" height="58" rx="14" fill="url(#${g})"/>` + glyph;
-}
-const FLUX_ICONS = {
-  settings: () => fluxGlyphIcon('<g fill="#fff"><rect x="27.9" y="8" width="8.2" height="12" rx="2.6"/><rect x="27.9" y="8" width="8.2" height="12" rx="2.6" transform="rotate(60 32 32)"/><rect x="27.9" y="8" width="8.2" height="12" rx="2.6" transform="rotate(120 32 32)"/><rect x="27.9" y="8" width="8.2" height="12" rx="2.6" transform="rotate(180 32 32)"/><rect x="27.9" y="8" width="8.2" height="12" rx="2.6" transform="rotate(240 32 32)"/><rect x="27.9" y="8" width="8.2" height="12" rx="2.6" transform="rotate(300 32 32)"/><circle cx="32" cy="32" r="15.5"/></g><circle cx="32" cy="32" r="7.6" fill="var(--acc,#f26a1b)"/><circle cx="32" cy="32" r="5.8" fill="#fff"/>'),
-  gallery: () => fluxGlyphIcon('<circle cx="44" cy="18" r="6.5" fill="#fff"/><path d="M12 50 L26 32l9.5 11 7-8L52 50z" fill="#fff"/>'),
-  files: () => fluxGlyphIcon('<path d="M13 20a4 4 0 0 1 4-4h9.5l4.5 5H47a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="#fff" opacity=".95"/><path d="M13 29h38v14a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="#fff"/>'),
-  chromium: () => fluxGlyphIcon('<circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="32" cy="32" r="6.5" fill="#fff"/><path d="M32 12a20 20 0 0 1 17.3 10H32z" fill="#fff" opacity=".6"/>'),
-  camera: () => fluxGlyphIcon('<rect x="12" y="20" width="40" height="26" rx="7" fill="#fff"/><circle cx="32" cy="33" r="8.5" fill="var(--acc,#f26a1b)"/><circle cx="49" cy="16.5" r="3.4" fill="#fff"/>'),
-  store: () => fluxGlyphIcon('<path d="M18 24h28v20a7 7 0 0 1-7 7H25a7 7 0 0 1-7-7z" fill="#fff"/><path d="M18 24a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36 36l-9 5.5V30z" fill="var(--acc,#f26a1b)"/>'),
-  cloner: () => fluxGlyphIcon('<rect x="13" y="13" width="17" height="17" rx="4.5" fill="#fff" opacity=".75"/><rect x="34" y="34" width="17" height="17" rx="4.5" fill="#fff"/><path d="M31 22.5h12a4.5 4.5 0 0 1 4.5 4.5v3M42 31v-3.5a4.5 4.5 0 0 0-4.5-4.5H34" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'),
-  'g-playstore': () => fluxGlyphIcon('<path d="M20 14.5 41 32 20 49.5z" fill="#fff"/><path d="M20 14.5 38.5 31" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="46" cy="19" r="3.2" fill="#fff" opacity=".85"/>'),
-  'g-chrome': () => fluxGlyphIcon('<circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="6.5"/><circle cx="32" cy="32" r="7" fill="#fff"/><path d="M32 13a19 19 0 0 1 16.4 9.4H32z" fill="#fff" opacity=".62"/>')
-};
+/* Flux tints EVERY icon with the accent color — no per-app redraws */
 function iconThemeWrap(baseId, inner){
   const th = iconTheme || 'classic';
   if (th === 'classic') return inner;
   if (th === 'flux'){
-    if (FLUX_ICONS[baseId]) return shaped(FLUX_ICONS[baseId]());
-    return inner + shaped('<rect x="3" y="3" width="58" height="58" rx="14" fill="var(--acc,#f26a1b)" fill-opacity=".36"/>');
+    return inner + shaped('<rect x="3" y="3" width="58" height="58" rx="14" fill="var(--acc,#f26a1b)" fill-opacity=".34"/>');
   }
   if (th === 'radiance'){
     return inner + shaped('<rect x="3" y="3" width="58" height="58" rx="14" fill="#fff" fill-opacity=".2"/><rect x="3" y="3" width="58" height="58" rx="14" fill="var(--acc,#f26a1b)" fill-opacity=".14"/>');
@@ -11520,6 +11901,7 @@ function buildCamera(){
    BUILT-IN WALLPAPERS
    ================================================================ */
 function paintBuiltinWall(g, W, H, wid){
+  if (wid === 'scene'){ paintWall(g, W, H); return; }
   const m = Math.min(W, H);
   const rnd = mulberry32(0x9e3779b9 ^ [...wid].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7));
   const [kind, idx] = wid.split('-');
@@ -11596,7 +11978,7 @@ function builtinWallThumb(wid, w, h){
   const c = document.createElement('canvas');
   c.className = 'wallcv';
   c.width = w; c.height = h;
-  if (wid === null){ paintWall(c.getContext('2d'), w, h); return c; }
+  if (wid === null){ paintDefaultWall(c.getContext('2d'), w, h, c); return c; }
   paintBuiltinWall(c.getContext('2d'), w, h, wid);
   return c;
 }
@@ -12170,7 +12552,8 @@ function systemContent(){
     ov.addEventListener('mousedown', e => { if (e.target === ov) ov.remove(); });
     cancel.onclick = () => ov.remove();
     ok.onclick = () => {
-      try { localStorage.removeItem(DEVKEY); localStorage.removeItem(PHKEY); } catch (e) {}
+      Store2.remove(DEVKEY);
+      Store2.remove(PHKEY);
       location.reload();
     };
     w.appendChild(ov);
@@ -12252,7 +12635,7 @@ function lockstyleContent(){
     card.addEventListener('click', () => {
       PH.lockFx = t.fx; PH.lockFont = t.font; PH.lockLayout = t.lay; PH.lockStretch = t.stretch;
       wallState.lock = { wall: t.wall };
-      savePH(); persistDev(); draw();
+      savePH(); persistDev(); syncActiveWallSet(); draw();
       applyLockStyle(); paintLockWall();
       selectSetTab('lockstyle');
     });
@@ -12284,7 +12667,8 @@ function lockstyleContent(){
     cell.innerHTML = `<span class="hc-fill">${c.fill}</span><span class="hc-body"><b>${c.label}</b>${SETX_IC.chevR.replace('viewBox="0 0 8 13"', 'viewBox="0 0 8 13" width="12" height="13"')}</span>`;
     if (c.page === 'wallpapers'){
       const cvc = cell.querySelector('.hc-wall');
-      paintBuiltinWall(cvc.getContext('2d'), 120, 220, (wallState.lock && wallState.lock.wall) || 'orbs-1');
+      const st = wallSrc('lock') || wallSrc('home');
+      paintWallLayer(cvc, st);
     }
     cell.addEventListener('click', () => selectSetTab(c.page));
     grid.appendChild(cell);
@@ -12317,10 +12701,113 @@ function lockstyleContent(){
   w.appendChild(ym);
   return w;
 }
+/* ---------- wallpaper sets ---------- */
+function ensureWallSets(){
+  if (!Array.isArray(PH.sets) || !PH.sets.length){
+    PH.sets = [{ name: 'Set 1',
+      home: wallState.home ? JSON.parse(JSON.stringify(wallState.home)) : null,
+      lock: wallState.lock ? JSON.parse(JSON.stringify(wallState.lock)) : null,
+      aod: PH.aod, aodStyle: PH.aodStyle, lockFx: PH.lockFx, lockFont: PH.lockFont,
+      lockLayout: PH.lockLayout, lockStretch: PH.lockStretch }];
+    PH.setIdx = 0;
+    savePH();
+  }
+  if (typeof PH.setIdx !== 'number' || PH.setIdx < 0 || PH.setIdx >= PH.sets.length) PH.setIdx = 0;
+}
+function syncActiveWallSet(){
+  ensureWallSets();
+  const s = PH.sets[PH.setIdx];
+  s.home = wallState.home ? JSON.parse(JSON.stringify(wallState.home)) : null;
+  s.lock = wallState.lock ? JSON.parse(JSON.stringify(wallState.lock)) : null;
+  s.aod = PH.aod; s.aodStyle = PH.aodStyle;
+  s.lockFx = PH.lockFx; s.lockFont = PH.lockFont; s.lockLayout = PH.lockLayout; s.lockStretch = PH.lockStretch;
+  savePH();
+}
+function applyWallSet(i){
+  ensureWallSets();
+  PH.setIdx = Math.max(0, Math.min(PH.sets.length - 1, i));
+  const s = PH.sets[PH.setIdx];
+  wallState.home = s.home ? JSON.parse(JSON.stringify(s.home)) : null;
+  wallState.lock = s.lock ? JSON.parse(JSON.stringify(s.lock)) : null;
+  PH.aod = !!s.aod; PH.aodStyle = s.aodStyle || 'full';
+  PH.lockFx = s.lockFx || 'glass'; PH.lockFont = s.lockFont || 0;
+  PH.lockLayout = s.lockLayout || 'inline'; PH.lockStretch = s.lockStretch || 1;
+  savePH(); persistDev();
+  draw(); paintLockWall(); applyLockStyle();
+}
+/* one wallpaper state ("null" default image · {wall} builtin · {src} photo)
+   painted into a small portrait canvas — used by all previews */
+function wallThumbCanvas(st, wpx, hpx){
+  const c = document.createElement('canvas');
+  c.width = wpx; c.height = hpx;
+  if (!st) paintDefaultWall(c.getContext('2d'), wpx, hpx, c);
+  else if (st.wall) paintBuiltinWall(c.getContext('2d'), wpx, hpx, st.wall);
+  else paintWallLayer(c, st);
+  return c;
+}
+function wallClockHTML(){
+  const t = lkClockStr();
+  if (PH.lockLayout === 'stack') return `<b>${t.h}</b><b>${t.m}</b>`;
+  if (PH.lockLayout === 'compact') return `<b class="nocolon">${t.h}${t.m}</b>`;
+  return `<b>${t.h}:${t.m}</b>`;
+}
 /* ---------- Wallpapers (new design) ---------- */
 function wallpapersContent(){
   const w = document.createElement('div');
   w.innerHTML = `<div class="pg-title">Wallpapers</div>`;
+  ensureWallSets();
+  /* wallpaper sets: tap to cycle through the ones already made, + to create */
+  const setsLbl = document.createElement('div');
+  setsLbl.className = 'wp-setslabel';
+  setsLbl.innerHTML = `<b>Wallpaper sets</b><small>Tap a set to apply it</small>`;
+  w.appendChild(setsLbl);
+  const setsRow = document.createElement('div');
+  setsRow.className = 'wp-setsrow';
+  const renderSets = () => {
+    setsRow.innerHTML = '';
+    PH.sets.forEach((s, i) => {
+      const card = document.createElement('button');
+      card.className = 'wp-setcard' + (i === PH.setIdx ? ' sel' : '');
+      card.appendChild(wallThumbCanvas(s.lock || s.home, 82, 146));
+      card.insertAdjacentHTML('beforeend',
+        `<span class="ws-name"></span>${i === PH.setIdx ? '<span class="ws-badge">In use</span>' : ''}` +
+        (PH.sets.length > 1 && i !== PH.setIdx ? `<span class="ws-del" role="button" aria-label="Delete set"><svg viewBox="0 0 10 10"><path d="M2 2 L8 8 M8 2 L2 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>` : ''));
+      card.querySelector('.ws-name').textContent = s.name || ('Set ' + (i + 1));
+      card.addEventListener('click', e => {
+        if (e.target.closest('.ws-del')){
+          PH.sets.splice(i, 1);
+          if (PH.setIdx >= PH.sets.length) PH.setIdx = PH.sets.length - 1;
+          savePH(); renderSets();
+          toastNow('Wallpaper set deleted');
+          return;
+        }
+        if (i === PH.setIdx) return;
+        applyWallSet(i);
+        renderSets();
+        toastNow((PH.sets[PH.setIdx].name || 'Set ' + (PH.setIdx + 1)) + ' applied');
+      });
+      setsRow.appendChild(card);
+    });
+    const add = document.createElement('button');
+    add.className = 'wp-setadd';
+    add.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New set</span>`;
+    add.addEventListener('click', () => {
+      syncActiveWallSet();
+      PH.sets.push({ name: 'Set ' + (PH.sets.length + 1),
+        home: JSON.parse(JSON.stringify(PH.sets[PH.setIdx].home)),
+        lock: JSON.parse(JSON.stringify(PH.sets[PH.setIdx].lock)),
+        aod: PH.sets[PH.setIdx].aod, aodStyle: PH.sets[PH.setIdx].aodStyle,
+        lockFx: PH.sets[PH.setIdx].lockFx, lockFont: PH.sets[PH.setIdx].lockFont,
+        lockLayout: PH.sets[PH.setIdx].lockLayout, lockStretch: PH.sets[PH.setIdx].lockStretch });
+      PH.setIdx = PH.sets.length - 1;
+      savePH();
+      renderSets();
+      toastNow('New wallpaper set created');
+    });
+    setsRow.appendChild(add);
+  };
+  renderSets();
+  w.appendChild(setsRow);
   const album = document.createElement('button');
   album.className = 'wp-album';
   album.innerHTML = `<span class="wa-ic">${SETX_IC.photo}</span>
@@ -12329,10 +12816,11 @@ function wallpapersContent(){
   album.addEventListener('click', () => pickWallImage(src => showWallPreviewPage(typeof src === 'string' ? { src } : src)));
   w.appendChild(album);
   const SECTIONS = [
-    { title: 'Classic', list: [null].concat(BUILTIN_WALLS.classic.slice(1)) },
+    { title: 'Classic', list: [null, 'scene', ...BUILTIN_WALLS.classic] },
     { title: 'ColorOS', list: BUILTIN_WALLS.coloros },
     { title: 'Sublime Grandeur', list: BUILTIN_WALLS.sublime }
   ];
+  const sameState = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
   SECTIONS.forEach(sec => {
     const h = document.createElement('div');
     h.className = 'wp-section-h';
@@ -12340,19 +12828,225 @@ function wallpapersContent(){
     w.appendChild(h);
     const row = document.createElement('div');
     row.className = 'wp-thumbs';
-    sec.list.forEach((wid, i) => {
+    sec.list.forEach(wid => {
+      const st = wid === null ? null : { wall: wid };
       const th = document.createElement('button');
-      th.className = 'wp-th';
-      const cvs = builtinWallThumb(wid, 108, 204);
-      th.appendChild(cvs);
-      th.insertAdjacentHTML('beforeend', `<span class="wt-set"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.2" stroke-dasharray="2.4 2.6"/><circle cx="10" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg></span>`);
-      const inUse = (wid === null && (!wallState.home || wallState.home.wall !== 'orbs-0')) || (wallState.home && ((wid && wallState.home.wall === wid)));
-      if (inUse) th.classList.add('sel');
-      th.addEventListener('click', () => showWallPreviewPage(wid === null ? null : { wall: wid }));
+      th.className = 'wp-th' + (PH.lockLayout === 'stack' ? ' lay-stack' : '');
+      th.appendChild(wallThumbCanvas(st, 108, 204));
+      /* every preview shows the lock screen clock the way the lock screen does */
+      th.insertAdjacentHTML('beforeend',
+        `<span class="wt-clock"><small>${wpDateStr()}</small>${wallClockHTML()}</span>` +
+        `<span class="wt-set"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.2" stroke-dasharray="2.4 2.6"/><circle cx="10" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg></span>`);
+      if (sameState(wallState.home, st) || sameState(wallState.lock, st)) th.classList.add('sel');
+      th.addEventListener('click', () => showWallPreviewPage(st));
       row.appendChild(th);
     });
     w.appendChild(row);
   });
+  /* edit button below every wallpaper list */
+  const edit = document.createElement('button');
+  edit.className = 'wp-editbtn';
+  edit.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.3 3.3 16.7 6.7 7.4 16 3 17l1-4.4Z"/><path d="M12.5 6.5 15.5 9.5"/></svg><span>Edit always-on display, Lock screen &amp; Home screen</span>`;
+  edit.addEventListener('click', () => wpGo(wpEditContent(), 'edit'));
+  w.appendChild(edit);
+  return w;
+}
+/* ---------- the wallpaper EDIT page (AOD · lock screen · home screen) ---------- */
+function wpEditContent(){
+  const w = document.createElement('div');
+  w.innerHTML = `<div class="pg-title">Edit screens</div>`;
+  ensureWallSets();
+  const cur = PH.sets[PH.setIdx];
+  const d = {  /* the draft — only shown once the player taps Save */
+    home: JSON.parse(JSON.stringify(cur.home || null)),
+    lock: JSON.parse(JSON.stringify(cur.lock || null)),
+    aod: !!cur.aod, aodStyle: cur.aodStyle || 'full',
+    lockFx: cur.lockFx || 'glass', lockFont: cur.lockFont || 0,
+    lockLayout: cur.lockLayout || 'inline', lockStretch: cur.lockStretch || 1
+  };
+  const t = lkClockStr();
+  const wpSB = `<div class="wp-status"><span>${t.h}:${t.m}</span><span class="r">
+    <svg viewBox="0 0 25 17"><path d="M12.5 16.5 L2.8 3.15 A16.5 16.5 0 0 1 22.2 3.15 Z" fill="#fff"/></svg>
+    <svg viewBox="0 0 25 17"><path d="M2.6 16.2 H15.2 V3.6 Z" fill="#fff"/></svg>
+    <svg viewBox="0 0 13 17"><rect x="4.8" y="0.5" width="3.4" height="2.4" rx="1" fill="#fff"/><rect x="2.6" y="3.4" width="7.8" height="13.1" rx="2.4" fill="#fff"/></svg>
+  </span></div>`;
+  const mkSection = (title) => {
+    const sec = document.createElement('div');
+    sec.className = 'wpe-sec';
+    sec.innerHTML = `<b>${title}</b>`;
+    w.appendChild(sec);
+    return sec;
+  };
+  const thumbRow = (get, set) => {
+    const row = document.createElement('div');
+    row.className = 'wpe-thumbs';
+    const paintSel = () => [...row.querySelectorAll('.wpe-th.wall')].forEach(el => el.classList.toggle('sel', JSON.stringify(el.dataset.st === 'null' ? null : JSON.parse(el.dataset.st)) === JSON.stringify(get() || null)));
+    const opts = [null, { wall: 'scene' }, ...BUILTIN_WALLS.classic.map(x => ({ wall: x })), ...BUILTIN_WALLS.coloros.map(x => ({ wall: x })), ...BUILTIN_WALLS.sublime.map(x => ({ wall: x }))];
+    opts.forEach(st => {
+      const th = document.createElement('button');
+      th.className = 'wpe-th wall';
+      th.dataset.st = JSON.stringify(st);
+      th.appendChild(wallThumbCanvas(st, 58, 104));
+      th.addEventListener('click', () => { set(st); paintSel(); paintAll(); });
+      row.appendChild(th);
+    });
+    const alb = document.createElement('button');
+    alb.className = 'wpe-th wpe-album';
+    alb.innerHTML = `${SETX_IC.photo}<span>Album</span>`;
+    alb.addEventListener('click', () => pickWallImage(src => {
+      const st = { src: (typeof src === 'string' ? src : src.src) };
+      set(st); paintSel(); paintAll();
+    }));
+    row.appendChild(alb);
+    setTimeout(paintSel);
+    return row;
+  };
+  const secAOD = mkSection('Always-on display');
+  const aodPrev = document.createElement('div');
+  aodPrev.className = 'wpe-prev';
+  aodPrev.innerHTML = `<canvas></canvas><div class="wp-lay"></div>`;
+  secAOD.append(aodPrev, (() => {
+    const tgl = setRow({ name: 'Always-On Display', toggle: true, ic: SETX_IC.sun });
+    wireToggle(tgl, () => d.aod, v => { d.aod = v; paintAll(); });
+    return tgl;
+  })());
+  const aodChips = document.createElement('div');
+  aodChips.className = 'lk-chiprow';
+  [['full', 'Full-screen AOD'], ['partial', 'Partial screen']].forEach(([id, name]) => {
+    const c = document.createElement('button');
+    c.className = 'lk-chip' + (d.aodStyle === id ? ' sel' : '');
+    c.textContent = name;
+    c.addEventListener('click', () => { d.aodStyle = id; paintAll(); [...aodChips.children].forEach(x => x.classList.toggle('sel', x === c)); });
+    aodChips.appendChild(c);
+  });
+  secAOD.appendChild(aodChips);
+  const secLock = mkSection('Lock screen');
+  const lockPrev = document.createElement('div');
+  lockPrev.className = 'wpe-prev';
+  lockPrev.innerHTML = `<canvas></canvas><div class="wp-lay"></div>`;
+  secLock.appendChild(lockPrev);
+  const lockLbl = document.createElement('div');
+  lockLbl.className = 'set-sec-label';
+  lockLbl.style.marginTop = '10px';
+  lockLbl.textContent = 'Wallpaper';
+  secLock.appendChild(lockLbl);
+  secLock.appendChild(thumbRow(() => d.lock, v => { d.lock = v; }));
+  const mkChips = (host, title, chips, cur, cb) => {
+    const lbl = document.createElement('div');
+    lbl.className = 'set-sec-label';
+    lbl.style.marginTop = '12px';
+    lbl.textContent = title;
+    host.appendChild(lbl);
+    const row = document.createElement('div');
+    row.className = 'lk-chiprow';
+    chips.forEach(([id, name]) => {
+      const c = document.createElement('button');
+      c.className = 'lk-chip' + (String(cur()) === String(id) ? ' sel' : '');
+      c.textContent = name;
+      c.addEventListener('click', () => { cb(id); paintAll(); [...row.children].forEach(x => x.classList.toggle('sel', x === c)); });
+      row.appendChild(c);
+    });
+    host.appendChild(row);
+  };
+  mkChips(secLock, 'Clock effect', [['glass', 'Liquid glass'], ['solid', 'Solid']], () => d.lockFx, v => { d.lockFx = v; });
+  mkChips(secLock, 'Clock font', PH_FONTS.map((f, i) => [i, f.label]), () => d.lockFont, v => { d.lockFont = Number(v); });
+  mkChips(secLock, 'Clock position', [['inline', 'Inline'], ['stack', 'Stacked'], ['compact', 'Compact']], () => d.lockLayout, v => { d.lockLayout = v; });
+  const stretchCard = document.createElement('div');
+  stretchCard.className = 'set-card';
+  stretchCard.style.cssText = 'margin-top:12px;padding:14px 15px 16px';
+  stretchCard.innerHTML = `<div class="fnt-lbl"><span>Clock stretch</span><span id="wpeSVal"></span></div><div id="wpeSSlider" style="margin-top:4px"></div>`;
+  secLock.appendChild(stretchCard);
+  mkOsSlider(stretchCard.querySelector('#wpeSSlider'), 100, 160, 5, () => Math.round(d.lockStretch * 100), v => {
+    d.lockStretch = v / 100; paintAll();
+    stretchCard.querySelector('#wpeSVal').textContent = v + '%';
+  });
+  stretchCard.querySelector('#wpeSVal').textContent = Math.round(d.lockStretch * 100) + '%';
+  const secHome = mkSection('Home screen');
+  const homePrev = document.createElement('div');
+  homePrev.className = 'wpe-prev';
+  homePrev.innerHTML = `<canvas></canvas><div class="wp-lay"></div>`;
+  secHome.appendChild(homePrev);
+  const homeLbl = document.createElement('div');
+  homeLbl.className = 'set-sec-label';
+  homeLbl.style.marginTop = '10px';
+  homeLbl.textContent = 'Wallpaper';
+  secHome.appendChild(homeLbl);
+  secHome.appendChild(thumbRow(() => d.home, v => { d.home = v; }));
+  /* live previews */
+  function paintAOD(){
+    const cvs = aodPrev.querySelector('canvas');
+    cvs.width = 180; cvs.height = 312;
+    if (d.aodStyle === 'full'){ paintWallLayer(cvs, d.lock); aodPrev.querySelector('.wp-lay').innerHTML = `${wpSB}<div class="wpe-aod"><small>${wpDateStr()}</small><b>${t.h}:${t.m}</b></div>`; }
+    else { const g = cvs.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 180, 312); aodPrev.querySelector('.wp-lay').innerHTML = `<div class="wpe-aod"><small>${wpDateStr()}</small><b>${t.h}:${t.m}</b></div>`; }
+  }
+  function paintLock(){
+    const cvs = lockPrev.querySelector('canvas');
+    cvs.width = 180; cvs.height = 312;
+    paintWallLayer(cvs, d.lock);
+    const clock = d.lockLayout === 'stack'
+      ? `<b>${t.h}</b><b>${t.m}</b>`
+      : d.lockLayout === 'compact'
+      ? `<b style="letter-spacing:-3px">${t.h}${t.m}</b>`
+      : `<b>${t.h}</b><span class="lk-colon">:</span><b>${t.m}</b>`;
+    lockPrev.querySelector('.wp-lay').innerHTML = `${wpSB}
+      <span class="wpe-date">${lkDateStr()}</span>
+      <div class="wpe-clockwrap ${d.lockFx}" style="margin:52px auto 0;max-width:150px">
+        <div class="wpe-clock" style="--lkfont:${PH_FONTS[d.lockFont].css};--lkstretch:${d.lockStretch};--lktrack:${d.lockLayout === 'compact' ? '-2px' : '0'}">${clock}<span class="lk-ampm">${t.ap}</span></div>
+      </div>
+      <span class="wpe-lockico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>`;
+  }
+  function paintHome(){
+    const cvs = homePrev.querySelector('canvas');
+    cvs.width = 180; cvs.height = 312;
+    paintWallLayer(cvs, d.home);
+    const apps = (pages[0] || []).filter(Boolean).slice(0, 8);
+    const dockApps = dockSlots.filter(Boolean).slice(0, 4);
+    homePrev.querySelector('.wp-lay').innerHTML = `${wpSB}
+      <div class="wpe-mini">${apps.map(s => `<span class="mi">${s.fid ? folderIconSVG(s) : appIconSVG(s)}<i></i></span>`).join('')}</div>
+      <div class="wpe-dock">${dockApps.map(s => s.fid ? folderIconSVG(s) : appIconSVG(s)).join('')}</div>`;
+  }
+  function paintAll(){ paintAOD(); paintLock(); paintHome(); }
+  paintAll();
+  /* save bar: Save applies the draft to the live phone + the current set;
+     Save as new set stores it as another set the player can cycle to */
+  const saveBar = document.createElement('div');
+  saveBar.className = 'wpe-savebar';
+  const btnSave = document.createElement('button');
+  btnSave.className = 'wpe-save';
+  btnSave.textContent = 'Save';
+  const btnNew = document.createElement('button');
+  btnNew.className = 'wpe-save ghost';
+  btnNew.textContent = 'Save as new set';
+  const commit = () => {
+    wallState.home = d.home ? JSON.parse(JSON.stringify(d.home)) : null;
+    wallState.lock = d.lock ? JSON.parse(JSON.stringify(d.lock)) : null;
+    PH.aod = d.aod; PH.aodStyle = d.aodStyle;
+    PH.lockFx = d.lockFx; PH.lockFont = d.lockFont; PH.lockLayout = d.lockLayout; PH.lockStretch = d.lockStretch;
+  };
+  btnSave.addEventListener('click', () => {
+    commit();
+    syncActiveWallSet();
+    persistDev();
+    draw(); paintLockWall(); applyLockStyle();
+    wpGo(wallpapersContent(), 'list');
+    toastNow('Wallpaper changes saved');
+  });
+  btnNew.addEventListener('click', () => {
+    commit();
+    syncActiveWallSet();
+    PH.sets.push({ name: 'Set ' + (PH.sets.length + 1),
+      home: JSON.parse(JSON.stringify(wallState.home)),
+      lock: JSON.parse(JSON.stringify(wallState.lock)),
+      aod: d.aod, aodStyle: d.aodStyle, lockFx: d.lockFx, lockFont: d.lockFont,
+      lockLayout: d.lockLayout, lockStretch: d.lockStretch });
+    PH.setIdx = PH.sets.length - 1;
+    savePH(); persistDev();
+    draw(); paintLockWall(); applyLockStyle();
+    wpGo(wallpapersContent(), 'list');
+    toastNow('Saved as a new wallpaper set');
+  });
+  saveBar.append(btnSave, btnNew);
+  w.appendChild(saveBar);
   return w;
 }
 /* ---------- Icons (icon themes) ---------- */
@@ -12363,6 +13057,50 @@ const ICON_THEMES = [
   { id: 'shadow',   name: 'Shadow' },
   { id: 'material', name: 'Material' }
 ];
+/* smooth 3-stop snap slider (square · pebble · circle): the knob glides
+   freely while dragged, then settles on the nearest stop on release */
+function mkSnapSlider(host, stops, getIdx, setIdx){
+  host.classList.add('os-slider');
+  host.innerHTML = '<div class="os-track"></div><div class="os-fill"></div><div class="os-ticks"></div><div class="os-knob"></div>';
+  const fill = host.querySelector('.os-fill'), knob = host.querySelector('.os-knob'), ticks = host.querySelector('.os-ticks');
+  const min = stops[0], max = stops[stops.length - 1];
+  stops.forEach(v => { const i = document.createElement('i'); i.style.left = ((v - min) / (max - min) * 100) + '%'; ticks.appendChild(i); });
+  const idxToPos = i => stops[Math.max(0, Math.min(stops.length - 1, i))] / max * 100;
+  const nearest = p => {
+    const v = min + p / 100 * (max - min);
+    let best = stops[0];
+    stops.forEach(s => { if (Math.abs(s - v) < Math.abs(best - v)) best = s; });
+    return best;
+  };
+  const paint = (p, animate) => {
+    knob.style.transition = fill.style.transition = animate ? 'left .22s cubic-bezier(.16,1,.3,1),width .22s cubic-bezier(.16,1,.3,1)' : 'none';
+    fill.style.width = p + '%';
+    knob.style.left = p + '%';
+  };
+  paint(idxToPos(getIdx()), false);
+  let dragging = false;
+  const fromEvent = e => {
+    const r = host.getBoundingClientRect();
+    const p = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
+    paint(p, false);
+    const s = nearest(p);
+    setIdx(stops.indexOf(s));   /* live shape change while sliding */
+    return p;
+  };
+  host.addEventListener('pointerdown', e => {
+    dragging = true;
+    host.setPointerCapture(e.pointerId);
+    fromEvent(e);
+  });
+  host.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
+  const up = () => {
+    if (!dragging) return;
+    dragging = false;
+    paint(idxToPos(getIdx()), true);   /* glide to the stop */
+  };
+  host.addEventListener('pointerup', up);
+  host.addEventListener('pointercancel', up);
+}
 function iconsContent(){
   const w = document.createElement('div');
   w.innerHTML = `<div class="pg-title">Icons</div>`;
@@ -12373,7 +13111,7 @@ function iconsContent(){
   SAMPLES.forEach(id => {
     const cell = document.createElement('span');
     cell.className = 'ip';
-    cell.innerHTML = `<svg viewBox="0 0 64 64" class="aicon">${iconInner(appById(id) || REG[id])}</svg>`;
+    cell.innerHTML = `<svg viewBox="0 0 64 64" class="aicon" style="width:${Math.round(70 * (iconSizeK || 1))}%;height:${Math.round(70 * (iconSizeK || 1))}%">${iconInner(appById(id) || REG[id])}</svg>`;
     prev.appendChild(cell);
   });
   iconTheme = savedTheme;
@@ -12437,12 +13175,29 @@ function iconsContent(){
     sizeCard.querySelector('.fnt-lbl span:last-child').textContent = (v - 100 > 0 ? '+' : '') + (v - 100) + '%';
   });
   sizeCard.querySelector('.fnt-lbl span:last-child').textContent = (Math.round(iconSizeK * 100) - 100 > 0 ? '+' : '') + (Math.round(iconSizeK * 100) - 100) + '%';
+  /* rounded corner: a smooth slider with three stops — square · pebble · circle */
+  const shapeCard = document.createElement('div');
+  shapeCard.className = 'set-card';
+  shapeCard.style.cssText = 'margin-top:10px;padding:14px 15px 16px';
+  const SHAPE_NAMES = ['Square', 'Pebble', 'Circle'];
+  shapeCard.innerHTML = `<div class="fnt-lbl"><span>Rounded corner</span><span id="rcVal"></span></div><div id="rcSlider" style="margin-top:4px"></div>`;
+  w.appendChild(shapeCard);
+  const rcVal = shapeCard.querySelector('#rcVal');
+  const paintRc = () => { rcVal.textContent = SHAPE_NAMES[['square', 'pebble', 'circle'].indexOf(iconShape)] || 'Square'; };
+  paintRc();
+  mkSnapSlider(shapeCard.querySelector('#rcSlider'), [0, 50, 100],
+    () => ['square', 'pebble', 'circle'].indexOf(iconShape) < 0 ? 0 : ['square', 'pebble', 'circle'].indexOf(iconShape),
+    i => {
+      const s = ['square', 'pebble', 'circle'][Math.max(0, Math.min(2, i))];
+      if (s !== iconShape){ iconShape = s; applyShape(); persistDev(); }
+      paintRc();
+    });
   const restore = document.createElement('button');
   restore.className = 'pg-apply';
   restore.textContent = 'Restore';
   restore.addEventListener('click', () => {
-    iconTheme = 'classic'; iconSizeK = 1;
-    applyIconTheme(); applyIconSize(); persistDev();
+    iconTheme = 'classic'; iconSizeK = 1; iconShape = 'square';
+    applyIconTheme(); applyIconSize(); applyShape(); persistDev();
     selectSetTab('icons');
     toastNow('Icon style restored');
   });
@@ -12631,8 +13386,7 @@ function homeSettingsContent(){
   const w = document.createElement('div');
   w.innerHTML = `<div class="pg-title">Home screen settings</div>
     <div class="wp-acc-t">Grid size</div><div class="sda-list" id="hsGrid"></div>
-    <div class="wp-acc-t">Icon shape</div><div class="hset-shapes" id="hsShapes"></div>
-    <p class="ai-sub" style="margin-top:10px;color:#8e8e93">Pebble uses the default app icons. Circle mode also gives the Geometry Dash apps their round logo.</p>
+    <p class="ai-sub" style="margin-top:10px;color:#8e8e93">Icon shape now lives in Icons → Rounded corner.</p>
     <div class="wp-acc-t">Navigation</div><div class="sda-list" id="hsNav"></div>`;
   const gridOpts = [['4x6', '4 × 6', '4 apps per row · 6 rows (default)'], ['4x7', '4 × 7', '4 apps per row · 7 rows'],
     ['5x6', '5 × 6', '5 apps per row · 6 rows'], ['5x7', '5 × 7', '5 apps per row · 7 rows'], ['5x8', '5 × 8', '5 apps per row · 8 rows']];
@@ -12644,19 +13398,8 @@ function homeSettingsContent(){
     b.addEventListener('click', () => { gridKey = k; applyGrid(); persistDev(); selectSetTab('homesettings'); });
     gridEl.appendChild(b);
   });
-  const shapesEl = w.querySelector('#hsShapes');
-  [['square', 'Square'], ['pebble', 'Pebble'], ['circle', 'Circle']].forEach(([s, n]) => {
-    const b = document.createElement('button');
-    b.className = 'hset-shape' + (iconShape === s ? ' sel' : '');
-    const saved = iconShape;
-    iconShape = s;
-    b.innerHTML = `<span class="shp">${appIconSVG(appById('settings'))}</span><span>${n}</span>`;
-    iconShape = saved;
-    b.addEventListener('click', () => { iconShape = s; applyShape(); persistDev(); selectSetTab('homesettings'); });
-    shapesEl.appendChild(b);
-  });
   const navEl = w.querySelector('#hsNav');
-  [['buttons', 'Buttons', 'Back · Home · Recents'], ['gesture', 'Gestures', 'Swipe up to go home']].forEach(([k, n, s]) => {
+  [['buttons', 'Buttons', 'Back · Home · Recents'], ['gesture', 'Gestures', 'Swipe up to go home · swipe up & hold for recents']].forEach(([k, n, s]) => {
     const b = document.createElement('button');
     b.className = 'hset-opt' + (PH.nav === k ? ' on' : '');
     b.innerHTML = `<span class="rad"><i></i></span><span class="tx"><b>${n}</b><small>${s}</small></span>`;
@@ -12781,7 +13524,7 @@ function wpGo(content, page){
   pb.className = 'set-pback';
   pb.innerHTML = `<span class="sp-ic">${SETX_IC.back}</span><span>Wallpapers</span>`;
   pb.addEventListener('click', () => {
-    if (wpPage === 'picker' || wpPage === 'preview') wpGo(wallpapersContent(), 'list');
+    if (wpPage === 'picker' || wpPage === 'preview' || wpPage === 'edit') wpGo(wallpapersContent(), 'list');
     else selectSetTab('lockstyle');
   });
   content.prepend(pb);
@@ -12797,7 +13540,7 @@ function wpEscape(){
   if (!setRoot || setRoot.style.display === 'none') return false;
   const ovl = setRoot.querySelector('.wp-ovl');
   if (ovl){ ovl.remove(); return true; }
-  if (wpPage === 'picker' || wpPage === 'preview'){ wpGo(wallpapersContent(), 'list'); return true; }
+  if (wpPage === 'picker' || wpPage === 'preview' || wpPage === 'edit'){ wpGo(wallpapersContent(), 'list'); return true; }
   return false;
 }
 /* ---------- notifications + wallpaper + theme system overrides ---------- */
@@ -12806,7 +13549,7 @@ function paintWallLayer(cv2, src){
   const g = cv2.getContext('2d');
   const W = cv2.width, H = cv2.height;
   if (typeof src === 'string') src = { src };
-  if (!src){ paintWall(g, W, H); return; }
+  if (!src){ paintDefaultWall(g, W, H, cv2); return; }
   if (src.wall){ paintBuiltinWall(g, W, H, src.wall); return; }
   const s = src.src;
   const cover = im => {
@@ -12817,10 +13560,10 @@ function paintWallLayer(cv2, src){
   };
   const c = wallImgCache[s];
   if (c && c.complete && c.naturalWidth){ cover(c); return; }
-  paintWall(g, W, H);
+  paintDefaultWall(g, W, H, cv2);
   const im = new Image();
   im.onload = () => { wallImgCache[s] = im; if (cv2.isConnected) cover(im); };
-  im.onerror = () => { if (cv2.isConnected) paintWall(g, W, H); };
+  im.onerror = () => { if (cv2.isConnected) paintDefaultWall(g, W, H, cv2); };
   im.src = s;
 }
 function draw(){
@@ -12836,6 +13579,7 @@ function applyWallpaper(src, which){
   if (which !== 'home') wallState.lock = src || null;
   if (which !== 'lock') wallState.home = src || null;
   persistDev();
+  syncActiveWallSet();
   draw();
   paintLockWall();
   wpGo(wallpapersContent(), 'list');
@@ -12876,23 +13620,31 @@ function syncCenter(){ if (ccOpen) syncCC(); if (ncOpen) renderNCList(); }
 function closeCenter(){ closePhonePanels(); }
 function openCenter(){ openPhonePanel('cc'); }
 function initSimbar(){}
-/* persistence (adds the icon theme + icon size) */
+/* persistence (adds the icon theme + icon size + a full PH backup so the
+   setup/lock state survives even if only one of the two keys is readable) */
 function persistDev(){
   const payload = { installed, pages: pages.map(p => p.map(serSlot)), dock: dockSlots.map(serSlot), newApps: [...newBadges], wallpaper: { home: wallState.home, lock: wallState.lock }, theme: darkTheme ? 'dark' : 'light', font: fontSavedIdx, settings: { google: setAccount },
     grid: gridKey, shape: iconShape, accent: accentHex, icons: customIcons, defapps: defApps, disabled: [...disabledApps],
-    itheme: iconTheme, isz: iconSizeK,
+    itheme: iconTheme, isz: iconSizeK, ph: PH,
     files: DLFILES.map(f => ({ name: f.name, size: f.size, date: f.date, app: serApp(f.app) })) };
-  try { localStorage.setItem(DEVKEY, JSON.stringify(payload)); } catch (e) {}
+  try { Store2.set(DEVKEY, JSON.stringify(payload)); } catch (e) {}
 }
 function loadDevState(cb){
   let local = null;
-  try { local = JSON.parse(localStorage.getItem(DEVKEY)); } catch (e) {}
+  try { local = JSON.parse(Store2.get(DEVKEY)); } catch (e) {}
   /* deferred one tick so the phone shell (icons, panels) is fully defined first */
   setTimeout(() => cb(local && Array.isArray(local.installed) ? local : null), 0);
 }
 /* restore the saved device (same rules as the MuMu simulator + new fields) */
 function restoreDevState(st){
   if (!(st && Array.isArray(st.installed))) return;
+  /* the device payload carries a full PH backup — if the phone key was lost
+     (blocked storage), the setup/lock/wallpaper-set state still comes back */
+  if (st.ph && typeof st.ph === 'object' && st.ph.setupDone && !PH.setupDone){
+    PH = Object.assign(JSON.parse(JSON.stringify(PH_DEF)), st.ph);
+    savePH();
+    renderNav(); applySBVis(); applyUIFont(); applyLockStyle();
+  }
   if (st.settings && st.settings.google && st.settings.google.email){
     const em = String(st.settings.google.email);
     setAccount = { email: em, name: String(st.settings.google.name || '') || nameFromEmail(em) };
@@ -12941,6 +13693,11 @@ function restoreDevState(st){
     DLFILES.length = 0;
     st.files.forEach(f => {
       if (f && f.name) DLFILES.push({ name: String(f.name), size: String(f.size || '—'), date: String(f.date || fileDate()), app: deApp(f.app) || null });
+    });
+    /* saves made before the bundled APKs existed still get them in Downloads */
+    Object.keys(APK_FILE_APPS).forEach(name => {
+      if (!DLFILES.some(f => f.name === name))
+        DLFILES.push({ name, size: name === 'MuMuStore.apk' ? '46 MB' : '12 MB', date: 'Aug 3', app: APK_FILE_APPS[name] });
     });
   }
   if (st.theme === 'light') darkTheme = false;
