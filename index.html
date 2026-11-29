@@ -1605,10 +1605,12 @@ body{font-family:'One Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif}
 @keyframes pshake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
 .numpad{display:grid;grid-template-columns:repeat(3,74px);grid-auto-rows:64px;gap:12px 16px;margin-top:14px}
 .numpad button{width:74px;height:64px;border-radius:22px;background:#eef0f4;font-size:23px;font-weight:600;color:#14161b;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .12s,transform .12s;user-select:none}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;transition:transform .08s ease-out,background .08s}
 .numpad button:hover{background:#e2e5ea}
 .numpad button:active{background:#d5d9df;transform:scale(.94)}
 .numpad button.blank{background:none;pointer-events:none}
+.numpad button.press{transform:scale(.94)}
 .numpad button svg{width:24px;height:24px}
 .su-pat{position:relative;width:258px;height:258px;margin-top:8px}
 .su-pat canvas{position:absolute;inset:0}
@@ -1623,24 +1625,42 @@ body{font-family:'One Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif}
 .lk-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.05) 34%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.42))}
 .lk-top{position:absolute;left:0;right:0;top:9.5%;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .3s var(--ease);z-index:3}
 #lkDate{font-size:15.5px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);letter-spacing:.2px}
-.lk-clockwrap{position:relative;padding:10px 30px;border-radius:34px;transition:background .25s,border-color .25s}
-.lk-clockwrap.glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
-  -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
-  box-shadow:0 10px 34px rgba(0,0,0,.22),inset 0 .5px 0 rgba(255,255,255,.35)}
-.lk-clockwrap.solid{background:rgba(12,13,18,.74);border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 30px rgba(0,0,0,.34)}
-.lk-clock{display:flex;align-items:baseline;justify-content:center;font-weight:600;color:#fff;line-height:.94;
-  font-family:var(--lkfont,'One Sans','Segoe UI',system-ui,sans-serif);
+/* liquid-glass lock clock: no pill behind — the digits themselves are the glass.
+   Each numeral is a custom tall (2:3) shape: a backdrop-blur layer and a sheen
+   gradient both masked to the glyph, plus a thin bright rim drawn on top. */
+.lk-clockwrap{position:relative;padding:4px 26px;border-radius:34px;transition:background .25s,border-color .25s}
+.lk-clockwrap.glass,.lk-clockwrap.solid{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lk-clock{display:flex;align-items:center;justify-content:center;color:#fff;line-height:.9;font-size:92px;
   transform:scaleY(var(--lkstretch,1));transform-origin:50% 50%;transition:transform .18s ease;touch-action:none}
-.lk-clock b{font-size:88px;font-weight:600;letter-spacing:var(--lktrack,0);text-shadow:0 3px 16px rgba(0,0,0,.28)}
-.lk-clock .lk-colon{font-size:74px;opacity:.92;padding:0 3px}
-.lk-clock .lk-ampm{font-size:20px;opacity:.82;margin-left:9px;font-weight:600;letter-spacing:1.5px}
-#lock.lay-stack .lk-clock{flex-direction:column;align-items:center;gap:0}
-#lock.lay-stack .lk-clock b{font-size:96px}
-#lock.lay-stack .lk-colon{display:none}
-#lock.lay-stack .lk-clock .lk-ampm{position:absolute;right:-40px;top:50%;transform:translateY(-56%)}
-#lock.lay-compact .lk-colon{display:none}
-#lock.lay-compact .lk-clock{--lktrack:-4px}
-#lock.lay-compact .lk-clock b{font-size:84px}
+.lk-clock .lk-ampm{font-size:19px;opacity:.88;margin-left:10px;font-weight:600;letter-spacing:1.5px;line-height:1;transform:translateY(-5%);text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.lgd{position:relative;display:inline-block;height:1em;width:.75em;flex:none;
+  filter:drop-shadow(0 6px 15px rgba(0,0,0,.34)) drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+#lkDigits,#lspDigits{display:inline-flex;align-items:center;flex:none}
+.lgd.lgc{width:.3em}
+.lgd .lgf,.lgd .lgs{position:absolute;inset:0;pointer-events:none}
+.lgd .lgf{-webkit-mask:var(--lgm) 0 0/100% 100% no-repeat;mask:var(--lgm) 0 0/100% 100% no-repeat;
+  background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(7px) saturate(190%);backdrop-filter:blur(7px) saturate(190%)}
+.lgd .lgs{-webkit-mask:var(--lgm) 0 0/100% 100% no-repeat;mask:var(--lgm) 0 0/100% 100% no-repeat;
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.18) 34%,rgba(255,255,255,0) 52%,rgba(175,195,225,.16) 84%,rgba(110,135,175,.3))}
+.lgd .lge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lk-clock.solid .lgf{background:rgba(255,255,255,.95)}
+.lk-clock.solid .lgs{display:none}
+.lk-clock.solid .lge .lrim{stroke:rgba(255,255,255,.95)}
+.lk-clock.lay-stack{flex-direction:column;align-items:center;gap:.02em;font-size:98px}
+.lk-clock.lay-stack #lkDigits,.lk-clock.lay-stack #lspDigits{flex-direction:column;align-items:center}
+.lgrow{display:inline-flex;align-items:center;flex:none}
+.lk-clock.lay-stack .lgd + .lgd{margin-left:.012em;margin-top:.02em}
+.lk-clock.lay-stack .lk-ampm{position:absolute;right:-44px;top:50%;transform:translateY(-56%)}
+.lk-clock.lay-compact .lgd.lgc{display:none}
+.lk-clock.lay-compact .lgd + .lgd:not(.lgc){margin-left:-.085em}
+.lk-clock.lay-compact{gap:0}
+.lk-clock .lgd + .lgd{margin-left:.028em}
+.lk-clock .lgd.lgc + .lgd{margin-left:.028em}
+/* mini digit clock (wallpaper thumbs + previews) */
+.mgclock{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
+.mgclock svg{display:block;height:1em;width:auto}
+.mgclock .mgap{width:.14em}
+.mgclock.mstack{flex-direction:column;gap:.03em}
 .lk-clocksnap{position:absolute;left:50%;transform:translateX(-50%);top:calc(9.5% + 190px);display:flex;gap:3px;opacity:0;transition:opacity .2s}
 #lock.stretching .lk-clocksnap{opacity:.9}
 .lk-clocksnap i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.75)}
@@ -1726,21 +1746,25 @@ html.nosb #statusbar{display:none!important}
 /* control center — the tiles sit on a square unit grid: a 1-unit button is a
    circle slightly smaller than its grid cell, a 2x1 button joins the two unit
    circles into a pill, a 2x2 button becomes a square with circular corners */
-.cc-grid{flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;gap:10px;padding:6px 14px 4px}
-.tile{grid-column:span 2;position:relative;border-radius:99px;padding:9px 16px;display:flex;align-items:center;gap:11px;
+/* control center: every unit cell is the SAME square, top to bottom —
+   4 columns × a 84.5px square unit with a 10px gap (4×84.5 + 3×10 = 368 =
+   the panel content width). 1 unit = a circle slightly smaller than the cell,
+   2×1 joins into a capsule, 2×2 becomes a rounded square. */
+.cc-grid{flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--ccu,84.5px);gap:10px;padding:6px 14px 2px}
+.tile{grid-column:span 2;position:relative;border-radius:99px;padding:8px 15px;display:flex;align-items:center;gap:11px;
   background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14);overflow:hidden;text-align:left;transition:background .18s}
 .tile:hover{background:rgba(255,255,255,.17)}
 .tile:active{filter:brightness(.92)}
-.tile .tcirc{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.24);transition:background .2s}
+.tile .tcirc{width:50px;height:50px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.24);transition:background .2s}
 .tile .tcirc svg{width:21px;height:21px;color:#fff}
 .tile.on .tcirc{background:#fff}
 .tile.on .tcirc svg{color:var(--acc,#f26a1b)}
 .tile .ttx{flex:1;min-width:0}
 .tile .ttx b{display:block;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .ttx small{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* now playing (2x2, iOS style) */
-.npbox{grid-column:span 2;grid-row:span 2;border-radius:31px;position:relative;overflow:hidden;display:flex;flex-direction:column;
-  background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14);padding:12px 13px 10px;text-align:left}
+/* now playing (2x2 square unit — a rounded square, not a wide slab) */
+.npbox{grid-column:span 2;grid-row:span 2;border-radius:38px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14);padding:14px 15px 12px;text-align:left}
 .np-art{position:absolute;right:8px;top:8px;width:58px;height:58px;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .np-art svg{width:100%;height:100%;display:block}
 .np-t{font-size:13.5px;font-weight:700;color:#fff;max-width:105px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1772,32 +1796,35 @@ html.nosb #statusbar{display:none!important}
   transition:color .25s;filter:drop-shadow(0 1px 5px rgba(0,0,0,.3))}
 .vslider.sub .vlogo{color:#aab0ba}
 .vslider .vlogo svg{width:24px;height:24px}
-/* ringer + data row */
-.cc-mid{flex:none;display:flex;gap:10px;padding:6px 14px 2px;align-items:stretch}
-.ringer{flex:none;display:flex;align-items:center;gap:3px;padding:5px 7px;border-radius:99px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14)}
-.ringer button{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .18s}
+/* ringer + data row: same 4-column square-unit grid as the rows above,
+   so the top tiles and this row read as one continuous grid */
+.cc-mid{flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--ccu,84.5px);gap:10px;padding:2px 14px 2px}
+.ringer{grid-column:span 2;display:flex;align-items:center;justify-content:space-evenly;gap:2px;padding:4px 8px;border-radius:99px;
+  background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14)}
+.ringer button{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .18s}
 .ringer button svg{width:17px;height:17px;color:#fff}
 .ringer button.on{background:#fff}
 .ringer button.on svg{color:var(--acc,#f26a1b)}
-.datatile{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.12);
+.datatile{grid-column:span 2;display:flex;align-items:center;gap:10px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.12);
   border:.5px solid rgba(255,255,255,.14);text-align:left;transition:background .15s}
 .datatile:hover{background:rgba(255,255,255,.17)}
 .datatile svg{width:19px;height:19px;color:#fff;flex:none}
 .datatile .dtx b{display:block;font-size:12px;font-weight:600;color:#fff}
 .datatile .dtx small{display:block;font-size:10px;font-weight:500;color:rgba(255,255,255,.6)}
-/* circular button pages (3 rows x 4, two pages) */
-.cc-pager{flex:1;min-height:0;overflow:hidden;position:relative;padding:6px 14px 4px}
+/* circular button pages (3 rows x 4, two pages) — the circles sit inside the
+   same square unit cells as every other control-center button */
+.cc-pager{flex:1;min-height:0;overflow:hidden;position:relative;padding:6px 14px 2px}
 .cc-track{display:flex;height:100%;width:200%;transition:transform .34s cubic-bezier(.22,.85,.25,1)}
 .cc-track.dragging{transition:none}
-.cc-page{width:50%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px 6px;padding:2px 2px 6px}
-.cbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;transition:background .15s;min-height:0}
+.cc-page{width:50%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,var(--ccu,84.5px));gap:0 6px;padding:2px 2px 4px}
+.cbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:20px;transition:background .15s;min-height:0}
 .cbtn:hover{background:rgba(255,255,255,.08)}
-.cbtn .cb{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+.cbtn .cb{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
   background:rgba(255,255,255,.14);border:.5px solid rgba(255,255,255,.13);transition:background .2s,transform .14s}
 .cbtn:active .cb{transform:scale(.88)}
-.cbtn .cb svg{width:22px;height:22px;color:#fff}
+.cbtn .cb svg{width:23px;height:23px;color:#fff}
 .cbtn.on .cb{background:var(--acc,#f26a1b)}
-.cbtn span{font-size:10px;font-weight:500;color:rgba(255,255,255,.85);text-align:center;line-height:1.15;max-width:66px}
+.cbtn span{font-size:9.5px;font-weight:500;color:rgba(255,255,255,.85);text-align:center;line-height:1.12;max-width:70px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .pp-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 14px}
 .pp-foot i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .2s,width .2s}
 .pp-foot i.on{background:#fff;width:16px;border-radius:99px}
@@ -1965,12 +1992,10 @@ html.lightui .setapp .set-search{background:#dcdcdf}
 .wp-th .wt-set svg{width:11px;height:11px;color:#fff}
 .wp-th .wt-inuse{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .wp-th.sel{border-color:#fff}
-/* wallpaper thumb with the lock-screen clock drawn on top */
-.wp-th .wt-clock{position:absolute;left:0;right:0;top:10px;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
+/* wallpaper thumb with the lock-screen clock (custom mini numerals) drawn on top */
+.wp-th .wt-clock{position:absolute;left:0;right:0;top:11px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
 .wp-th .wt-clock small{font-size:5.6px;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.2px}
-.wp-th .wt-clock b{font-size:16px;font-weight:600;color:#fff;line-height:1.02;text-shadow:0 1px 4px rgba(0,0,0,.35)}
-.wp-th .wt-clock b.nocolon{letter-spacing:-1.6px}
-.wp-th.lay-stack .wt-clock b{display:block}
+.wp-th .wt-clock .mgclock{font-size:17px}
 /* wallpaper sets */
 .wp-setsrow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
 .wp-setsrow::-webkit-scrollbar{display:none}
@@ -2004,13 +2029,10 @@ html.lightui .setapp .set-search{background:#dcdcdf}
 .wpe-prev .wp-status{position:absolute;top:7px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:7.5px;font-weight:700;color:#fff}
 .wpe-prev .wp-status .r{display:flex;align-items:center;gap:3px}
 .wpe-prev .wp-status svg{width:8px;height:8px}
-.wpe-clockwrap{position:relative;margin-top:24px;padding:7px 22px;border-radius:26px}
-.wpe-clockwrap.glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.wpe-clockwrap.solid{background:rgba(12,13,18,.74);border:1px solid rgba(255,255,255,.07)}
-.wpe-clock{display:flex;align-items:baseline;justify-content:center;font-weight:600;color:#fff;line-height:.94;font-family:var(--lkfont,'Segoe UI',sans-serif);transform:scaleY(var(--lkstretch,1));transform-origin:50% 50%}
-.wpe-clock b{font-size:52px;font-weight:600;letter-spacing:var(--lktrack,0)}
-.wpe-clock .lk-colon{font-size:44px;opacity:.92;padding:0 2px}
-.wpe-clock .lk-ampm{font-size:13px;opacity:.82;margin-left:6px;font-weight:600;letter-spacing:1px}
+.wpe-clockwrap{position:relative;margin-top:24px;padding:4px 18px}
+.wpe-clockwrap.glass,.wpe-clockwrap.solid{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.wpe-clock{color:#fff}
+.wpe-clock .lk-ampm{font-size:12px;opacity:.82;margin-left:7px;font-weight:600;letter-spacing:1px}
 .wpe-date{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:600;color:#fff}
 .wpe-lockico{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
 .wpe-lockico svg{width:12px;height:12px;color:#fff}
@@ -2063,6 +2085,13 @@ html.lightui .setapp .set-search{background:#dcdcdf}
 .ic-sw .chk{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff}
 .ic-sw.sel .chk{display:flex}
 .ic-sw .chk svg{width:13px;height:13px}
+/* flux custom color row */
+.flux-custom{display:flex;align-items:center;gap:10px;margin-top:10px}
+.flux-picker{width:34px;height:34px;border:none;border-radius:50%;background:none;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.flux-picker::-webkit-color-swatch-wrapper{padding:0}
+.flux-picker::-webkit-color-swatch{border:2px solid rgba(255,255,255,.25);border-radius:50%}
+.flux-custom span{font-size:13px;font-weight:600;color:#fff;flex:1}
+.flux-reset{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:12px;font-weight:700;color:#fff}
 /* font page */
 .fnt-prev{border-radius:22px;background:#1c1c1e;padding:22px 20px 24px;margin-top:12px}
 .fnt-prev h3{font-size:21px;font-weight:700;margin-bottom:10px;font-family:var(--ufont,inherit)}
@@ -2228,8 +2257,8 @@ html.lightui .setapp .set-search{background:#dcdcdf}
     <div class="lk-top">
       <div id="lkDate">Sunday, November 28</div>
       <div class="lk-clockwrap glass" id="lkClockWrap">
-        <div class="lk-clock" id="lkClock">
-          <b id="lkH">09</b><span class="lk-colon" id="lkColon">:</span><b id="lkM">32</b><span class="lk-ampm" id="lkAmpm">PM</span>
+        <div class="lk-clock glass" id="lkClock">
+          <span id="lkDigits"></span><span class="lk-ampm" id="lkAmpm">PM</span>
         </div>
       </div>
       <div class="lk-clocksnap"><i></i><i></i><i></i></div>
@@ -2354,7 +2383,9 @@ function paintWall(g, W, H){
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const n = Math.max(60, Math.round(W * H / 9000));
   for (let i = 0; i < n; i++) star(rnd() * W, rnd() * H, 0.4 + rnd() * rnd() * 1.9, 0.55 + rnd() * 0.45);
-  const mr = m * 0.52, mcx = -mr * 0.34, mcy = H + mr * 0.34;
+  const mr = m * 0.52;
+  const portrait = H > W * 1.12;
+  const mcx = portrait ? W * 0.30 : -mr * 0.34, mcy = portrait ? H + mr * 0.38 : H + mr * 0.34;
   g.save();
   g.beginPath(); g.arc(mcx, mcy, mr, 0, 7); g.clip();
   const mg = g.createRadialGradient(mcx + mr * 0.55, mcy - mr * 0.55, mr * 0.1, mcx, mcy, mr);
@@ -2374,15 +2405,10 @@ function paintWall(g, W, H){
   const ROT = 15 * Math.PI / 180;
   const PW = m * 0.085, PL = m * 0.36, gap = m * 0.05;
   const halfW = (PW / 2) * Math.cos(ROT) + (PL / 2) * Math.sin(ROT);
-  const groupW = 4 * halfW + 2 * gap + PW;
-  const rightX = W * 0.84, leftX = rightX - groupW, bottomY = H * 0.62;
-  const circX = rightX - PW / 2, circY = bottomY - PW / 2;
-  const pillY = bottomY - PW / 2 - (PL / 2 - PW / 2) * Math.cos(ROT);
-  const pillAx = leftX + halfW, pillBx = leftX + 3 * halfW + gap;
-  const shape = (kind, px, py) => {
+  const shape = (kind, px, py, ang) => {
     g.save();
     g.translate(px, py);
-    if (kind === 'pill') g.rotate(ROT);
+    if (kind === 'pill') g.rotate(ang != null ? ang : ROT);
     const R = kind === 'pill' ? PL / 2 : PW / 2;
     const grad = g.createRadialGradient(0, 0, R * 0.08, 0, 0, R);
     grad.addColorStop(0, '#8ed2f3'); grad.addColorStop(.35, '#c4e4f7'); grad.addColorStop(1, '#eff8ff');
@@ -2397,7 +2423,24 @@ function paintWall(g, W, H){
     path(); g.stroke();
     g.restore();
   };
-  shape('pill', pillAx, pillY); shape('pill', pillBx, pillY); shape('circle', circX, circY);
+  if (portrait){
+    /* portrait canvas: the same little family of shapes stacked down the
+       right side, the pills lying along the tall axis, and the moon rising
+       as a wide arc from the bottom — a portrait-native composition */
+    const cx = W * 0.72;
+    shape('circle', cx, H * 0.205);
+    const vRot = Math.PI / 2 - ROT;          /* slants the other way, echoing the 15° */
+    shape('pill', cx - W * 0.05, H * 0.345, vRot);
+    shape('pill', cx + W * 0.055, H * 0.495, vRot);
+  } else {
+    /* landscape canvas: 4 shapes in a horizontal row on the right */
+    const groupW = 4 * halfW + 2 * gap + PW;
+    const rightX = W * 0.84, leftX = rightX - groupW, bottomY = H * 0.62;
+    const circX = rightX - PW / 2, circY = bottomY - PW / 2;
+    const pillY = bottomY - PW / 2 - (PL / 2 - PW / 2) * Math.cos(ROT);
+    const pillAx = leftX + halfW, pillBx = leftX + 3 * halfW + gap;
+    shape('pill', pillAx, pillY); shape('pill', pillBx, pillY); shape('circle', circX, circY);
+  }
   const pr = m * 0.17, pcx = W - pr * 1.3, pcy = pr * 1.5;
   g.save();
   g.beginPath(); g.arc(pcx, pcy, pr, 0, 7); g.clip();
@@ -2688,13 +2731,18 @@ function imgInner(icon, white, dark){
 }
 function iconInner(app){
   if (!app) return '';
+  /* the icon shape setting reshapes every icon EXCEPT the Geometry Dash apps —
+     their square icons never change, even in circle mode */
   const baseId = app.clone || app.id;
-  /* circle icon mode: the Geometry Dash apps get the round GD-face logo */
-  if (iconShape === 'circle' && CIRCLE_GD_APPS.has(baseId)) return GD_CIRCLE_ICON();
-  if (customIcons[app.id]) return imgInner(customIcons[app.id], false, false);
-  if (app.url) return imgInner(app.icon, false, true);
-  if (app.icon) return imgInner(app.icon, !!app.white, false);
-  return shaped(uniqSVG(ICONS[app.id] ? ICONS[app.id]() : ''));
+  _shapeBypass = CIRCLE_GD_APPS.has(baseId);
+  let inner;
+  try {
+    if (customIcons[app.id]) inner = imgInner(customIcons[app.id], false, false);
+    else if (app.url) inner = imgInner(app.icon, false, true);
+    else if (app.icon) inner = imgInner(app.icon, !!app.white, false);
+    else inner = shaped(uniqSVG(ICONS[app.id] ? ICONS[app.id]() : ''));
+  } finally { _shapeBypass = false; }
+  return iconThemeWrap(baseId, inner);
 }
 /* paused apps get a transparent white overlay on their icon */
 function innerWithPause(app){
@@ -2759,7 +2807,9 @@ function applyShape(rerender){
    pebble really reshapes the corners into a One UI squircle. */
 const PEBBLE_60 = 'M32 2 C53.3 2 62 10.7 62 32 C62 53.3 53.3 62 32 62 C10.7 62 2 53.3 2 32 C2 10.7 10.7 2 32 2 Z';
 const PEBBLE_58 = 'M32 3 C52.6 3 61 11.4 61 32 C61 52.6 52.6 61 32 61 C11.4 61 3 52.6 3 32 C3 11.4 11.4 3 32 3 Z';
+let _shapeBypass = false;   /* while true, shaped() keeps the default square */
 function shaped(frag){
+  if (_shapeBypass) return frag;
   if (iconShape === 'circle'){
     return frag
       .replaceAll('<rect x="2" y="2" width="60" height="60" rx="15"', '<circle cx="32" cy="32" r="30"')
@@ -9410,7 +9460,7 @@ function homeContent(){
       <button class="hset-shape" data-s="pebble"><span class="shp"></span><span>Pebble</span></button>
       <button class="hset-shape" data-s="circle"><span class="shp"></span><span>Circle</span></button>
     </div>
-    <p class="ai-sub" style="margin-top:12px">Pebble uses the default app icons. Circle mode also gives the Geometry Dash apps their round logo.</p>`;
+    <p class="ai-sub" style="margin-top:12px">Pebble uses the default app icons.</p>`;
   w.innerHTML = html;
   const sync = () => {
     w.querySelectorAll('.hset-opt').forEach(b => b.classList.toggle('on', b.dataset.g === gridKey));
@@ -9711,15 +9761,10 @@ function wallpaperPreviewContent(src){
     cvs.width = 190; cvs.height = 330;
     paintWallLayer(cvs, src);
     if (mode === 'lock'){
-      const clock = PH.lockLayout === 'stack'
-        ? `<b>${t.h}</b><b>${t.m}</b>`
-        : PH.lockLayout === 'compact'
-        ? `<b style="letter-spacing:-3px">${t.h}${t.m}</b>`
-        : `<b>${t.h}</b><span class="lk-colon">:</span><b>${t.m}</b>`;
       prev.querySelector('.wp-lay').innerHTML = `${wpSB}
         <span class="wpe-date">${lkDateStr()}</span>
-        <div class="wpe-clockwrap ${PH.lockFx}" style="margin:54px auto 0;max-width:156px">
-          <div class="wpe-clock" style="--lkfont:${PH_FONTS[PH.lockFont].css};--lkstretch:${PH.lockStretch};--lktrack:${PH.lockLayout === 'compact' ? '-2px' : '0'}">${clock}<span class="lk-ampm">${t.ap}</span></div>
+        <div class="wpe-clockwrap ${PH.lockFx}" style="margin:44px auto 0">
+          <div class="wpe-clock lk-clock ${PH.lockFx === 'solid' ? 'solid' : 'glass'}" style="font-size:44px;--lkstretch:${PH.lockStretch}">${lockClockHTML(t, { noAmpm: true })}<span class="lk-ampm">${t.ap}</span></div>
         </div>
         <span class="wpe-lockico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>`;
     } else {
@@ -10297,7 +10342,13 @@ const defaultWallImg = (() => {
   im.src = DEFAULT_WALL_URL;
   return im;
 })();
+/* a wallpaper paint token: every fresh paint of a canvas bumps its token, so a
+   slow-loading image that was started by an older paint can no longer stamp
+   itself over the newer wallpaper (the old late-onload overwrite bug) */
+function _wpTok(cv2){ cv2.__wpT = (cv2.__wpT || 0) + 1; return cv2.__wpT; }
 function paintDefaultWall(g, W, H, cv2){
+  const tok = _wpTok(cv2);
+  const still = () => cv2 && cv2.isConnected && cv2.__wpT === tok;
   const cover = im => {
     const iw = im.naturalWidth, ih = im.naturalHeight;
     const k = Math.max(W / iw, H / ih);
@@ -10306,7 +10357,7 @@ function paintDefaultWall(g, W, H, cv2){
   };
   if (defaultWallImg && defaultWallImg.complete && defaultWallImg.naturalWidth){ cover(defaultWallImg); return; }
   paintWall(g, W, H);
-  if (defaultWallImg) defaultWallImg.onload = () => { if (!cv2 || cv2.isConnected) cover(defaultWallImg); };
+  if (defaultWallImg) defaultWallImg.onload = () => { if (still()) cover(defaultWallImg); };
 }
 
 /* ================================================================
@@ -10319,7 +10370,7 @@ const PH_DEF = {
   bright: 1, btOn: true,
   hideBar: false, showLock: true, showBoot: true,
   nav: 'buttons',
-  lockFx: 'glass', lockFont: 0, lockLayout: 'inline', lockStretch: 1, aod: true, aodStyle: 'full',
+  lockFx: 'glass', lockFont: 2, lockLayout: 'inline', lockStretch: 1, aod: true, aodStyle: 'full',
   uiFont: 0, uiWeight: 500,
   sets: [], setIdx: 0,          /* wallpaper sets (Wallpapers page) */
   notifs: [],
@@ -11071,6 +11122,73 @@ function lkDateStr(){
   const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   return D[d.getDay()] + ', ' + M[d.getMonth()] + ' ' + d.getDate();
 }
+/* ---- the custom lock-clock font: tall rounded numerals with an iOS-like
+   weight, drawn as thick round-capped strokes so they keep looking elegant
+   when the clock is stretched downwards. The digits themselves are liquid
+   glass: each glyph is a mask over a backdrop-blur layer plus a sheen
+   gradient, with a thin bright rim — no glass pill behind the clock. ---- */
+const LK_VBW = 112, LK_VBH = 150;
+const LK_PATHS = {
+  '0': 'M56 16C78 16 90 33 90 75S78 134 56 134 22 117 22 75 34 16 56 16Z',
+  '1': 'M56 18V132',
+  '2': 'M25 55C25 32 39 16 58 16C77 16 89 29 89 45C89 59 78 70 61 86L25 133H90',
+  '3': 'M27 37C33 23 44 16 57 16C75 16 87 27 87 42C87 55 77 64 64 68C80 71 91 82 91 98C91 118 76 134 56 134C41 134 30 129 24 121',
+  '4': 'M70 18V132M70 18L24 93H91',
+  '5': 'M87 18H27V72C34 66 44 63 55 63C75 63 90 76 90 97C90 118 74 134 55 134C39 134 27 127 21 117',
+  '6': 'M79 25C71 18 62 16 53 16C36 16 23 33 23 64V97C23 119 38 134 57 134C76 134 90 120 90 100C90 80 76 67 57 67C41 67 28 76 23 89',
+  '7': 'M26 18H90L51 132',
+  '8': 'M56 16C71 16 83 27 83 42C83 55 71 65 56 73C41 65 29 55 29 42C29 27 41 16 56 16Z M56 73C73 73 91 85 91 104C91 122 76 134 56 134C36 134 21 122 21 104C21 85 39 73 56 73Z',
+  '9': 'M56 16C75 16 90 31 90 56C90 81 75 96 56 96C37 96 22 81 22 56C22 31 37 16 56 16Z M90 53C90 87 79 132 58 132'
+};
+const LK_WEIGHTS = [21, 26, 30];          /* clock weight: Regular · Bold · Heavy */
+const lgColonDots = c => `<circle cx="20" cy="57" r="8.6" fill="${c}"/><circle cx="20" cy="93" r="8.6" fill="${c}"/>`;
+const _lgMasks = {};
+function lgMask(ch, w){
+  const k = ch + '|' + w;
+  if (_lgMasks[k]) return _lgMasks[k];
+  const shapes = ch === ':'
+    ? lgColonDots('#fff')
+    : `<path d="${LK_PATHS[ch]}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const vb = ch === ':' ? '0 0 40 ' + LK_VBH : '0 0 ' + LK_VBW + ' ' + LK_VBH;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="none">${shapes}</svg>`;
+  return _lgMasks[k] = "url('data:image/svg+xml," + encodeURIComponent(svg) + "')";
+}
+function lgDigit(ch, w){
+  if (ch === ':')
+    return `<span class="lgd lgc" style="--lgm:${lgMask(':', w)}"><i class="lgf"></i><i class="lgs"></i>` +
+      `<svg class="lge" viewBox="0 0 40 ${LK_VBH}" preserveAspectRatio="none">${lgColonDots('rgba(255,255,255,.95)')}</svg></span>`;
+  return `<span class="lgd" style="--lgm:${lgMask(ch, w)}"><i class="lgf"></i><i class="lgs"></i>` +
+    `<svg class="lge" viewBox="0 0 ${LK_VBW} ${LK_VBH}" preserveAspectRatio="none"><path class="lrim" d="${LK_PATHS[ch]}" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+}
+function lkWeightIdx(){
+  const v = PH ? Math.round(Number(PH.lockFont)) : NaN;
+  return Number.isFinite(v) ? Math.max(0, Math.min(2, v)) : 2;
+}
+/* the glass clock itself (lock screen + live previews) */
+function lockClockHTML(t, opts){
+  const o = opts || {};
+  const w = LK_WEIGHTS[o.weight != null ? Math.max(0, Math.min(2, Math.round(o.weight))) : lkWeightIdx()];
+  const d = ch => lgDigit(ch, w);
+  const lay = o.lay || (PH && PH.lockLayout) || 'inline';
+  const hh = t.h.split('').map(d).join(''), mm = t.m.split('').map(d).join('');
+  const ampm = o.noAmpm ? '' : `<span class="lk-ampm">${t.ap || ''}</span>`;
+  if (lay === 'compact') return hh + mm + ampm;
+  if (lay === 'stack') return `<span class="lgrow">${hh}</span><span class="lgrow">${mm}</span>` + ampm;
+  return hh + d(':') + mm + ampm;
+}
+/* the mini solid version for wallpaper thumbnails and small previews */
+function miniClockHTML(t, opts){
+  const o = opts || {};
+  const w = LK_WEIGHTS[lkWeightIdx()];
+  const lay = o.lay || (PH && PH.lockLayout) || 'inline';
+  const d = ch => ch === ':'
+    ? `<svg viewBox="0 0 40 ${LK_VBH}">${lgColonDots('#fff')}</svg>`
+    : `<svg viewBox="0 0 ${LK_VBW} ${LK_VBH}"><path d="${LK_PATHS[ch]}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const hh = t.h.split('').map(d).join(''), mm = t.m.split('').map(d).join('');
+  if (lay === 'stack') return `<span class="mgclock mstack"><span class="lgrow">${hh}</span><span class="lgrow">${mm}</span></span>`;
+  if (lay === 'compact') return `<span class="mgclock">${hh}${mm}</span>`;
+  return `<span class="mgclock">${hh}${d(':')}${mm}</span>`;
+}
 function applyLockStyle(){
   lkEl.dataset.lay = PH.lockLayout;
   lkEl.classList.toggle('lay-inline', PH.lockLayout === 'inline');
@@ -11080,9 +11198,13 @@ function applyLockStyle(){
   wrap.classList.toggle('glass', PH.lockFx === 'glass');
   wrap.classList.toggle('solid', PH.lockFx === 'solid');
   const clock = document.getElementById('lkClock');
-  clock.style.setProperty('--lkfont', PH_FONTS[PH.lockFont].css);
+  clock.classList.toggle('solid', PH.lockFx === 'solid');
+  clock.classList.toggle('glass', PH.lockFx !== 'solid');
+  clock.classList.toggle('lay-inline', PH.lockLayout === 'inline');
+  clock.classList.toggle('lay-stack', PH.lockLayout === 'stack');
+  clock.classList.toggle('lay-compact', PH.lockLayout === 'compact');
   clock.style.setProperty('--lkstretch', PH.lockStretch);
-  clock.style.setProperty('--lktrack', PH.lockLayout === 'compact' ? '-5px' : '0px');
+  tickLock();
 }
 function lockPhone(){
   if (!PH.setupDone) return;
@@ -11117,8 +11239,7 @@ function paintLockWall(){
 function tickLock(){
   if (!lockOn) return;
   const t = lkClockStr();
-  document.getElementById('lkH').textContent = t.h;
-  document.getElementById('lkM').textContent = t.m;
+  document.getElementById('lkDigits').innerHTML = lockClockHTML(t, { noAmpm: true });
   document.getElementById('lkAmpm').textContent = t.ap;
   document.getElementById('lkDate').textContent = lkDateStr();
 }
@@ -11157,6 +11278,7 @@ function lkPinPaint(){
     dots.insertAdjacentHTML('beforeend', `<i class="${i < lkPin.length ? 'fill' : ''}"></i>`);
 }
 function lkPinKey(k){
+  if (!PH.sec || !PH.sec.pin) return;   /* no PIN set (or a pattern lock) */
   beep(1150, .02, .4);
   if (lkPin.length >= 6) return;
   lkPin += k; lkPinPaint();
@@ -11174,7 +11296,9 @@ function lkPinKey(k){
   }
 }
 /* fixed phone keypad: 1 top-left … 9, 0 bottom-middle, ⌫ bottom-left.
-   withOk puts a confirm key in the free bottom-right slot (PIN creation). */
+   withOk puts a confirm key in the free bottom-right slot (PIN creation).
+   Keys fire on pointerdown so fast typing always registers — no waiting for
+   a synthesized click, no double-tap-zoom swallowing the press. */
 function buildNumPad(host, onKey, withOk){
   host.innerHTML = '';
   const mk = (content, fn, cls) => {
@@ -11182,7 +11306,17 @@ function buildNumPad(host, onKey, withOk){
     if (cls) b.className = cls;
     if (content instanceof Node) b.appendChild(content);
     else b.innerHTML = content;
-    b.addEventListener('click', () => fn());
+    let lastPtr = 0;
+    const fire = () => { lastPtr = Date.now(); fn(); };
+    b.addEventListener('pointerdown', e => {
+      if (e.button != null && e.button !== 0) return;   /* mouse: left button only */
+      e.preventDefault();
+      b.classList.add('press');
+      setTimeout(() => b.classList.remove('press'), 130);
+      fire();
+    });
+    /* keyboard/AT fallback: a click that didn't come from our own pointer press */
+    b.addEventListener('click', () => { if (Date.now() - lastPtr > 400) fn(); });
     host.appendChild(b);
     return b;
   };
@@ -11733,12 +11867,39 @@ addEventListener('keydown', e => {
    ================================================================ */
 var iconTheme = 'classic';
 var iconSizeK = 1;
-/* Flux tints EVERY icon with the accent color — no per-app redraws */
+/* Flux recolors every icon — the whole icon is remapped into a duotone ramp
+   of one color (dark shade → the color → a light tint), not a glow on top.
+   fluxHex = null means "follow the accent color". */
+var fluxHex = null;
+function fluxColor(){
+  return /^#[0-9a-f]{6}$/i.test(fluxHex || '') ? fluxHex : (accentHex || '#f26a1b');
+}
+function _fluxRGB(hex){
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return [242, 106, 27];
+  return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+}
+function fluxTables(hex){
+  const [r, g, b] = _fluxRGB(hex);
+  const ch = c => [
+    (c * 0.26 / 255).toFixed(4),            /* shadows: deep shade of the color */
+    (c / 255).toFixed(4),                    /* mid: the color itself */
+    ((c + (255 - c) * 0.55) / 255).toFixed(4) /* highlights: light tint of the color */
+  ].join(' ');
+  return { r: ch(r), g: ch(g), b: ch(b) };
+}
 function iconThemeWrap(baseId, inner){
   const th = iconTheme || 'classic';
   if (th === 'classic') return inner;
   if (th === 'flux'){
-    return inner + shaped('<rect x="3" y="3" width="58" height="58" rx="14" fill="var(--acc,#f26a1b)" fill-opacity=".34"/>');
+    /* a real recolor: grayscale the icon, then map its luminance onto the
+       custom color ramp with an SVG feComponentTransfer duotone */
+    const n = 'fx' + (++_uid);
+    const tb = fluxTables(fluxColor());
+    return `<defs><filter id="${n}" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">` +
+      `<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/>` +
+      `<feComponentTransfer><feFuncR type="table" tableValues="${tb.r}"/><feFuncG type="table" tableValues="${tb.g}"/><feFuncB type="table" tableValues="${tb.b}"/></feComponentTransfer>` +
+      `</filter></defs><g filter="url(#${n})">${inner}</g>`;
   }
   if (th === 'radiance'){
     return inner + shaped('<rect x="3" y="3" width="58" height="58" rx="14" fill="#fff" fill-opacity=".2"/><rect x="3" y="3" width="58" height="58" rx="14" fill="var(--acc,#f26a1b)" fill-opacity=".14"/>');
@@ -12730,7 +12891,7 @@ function applyWallSet(i){
   wallState.home = s.home ? JSON.parse(JSON.stringify(s.home)) : null;
   wallState.lock = s.lock ? JSON.parse(JSON.stringify(s.lock)) : null;
   PH.aod = !!s.aod; PH.aodStyle = s.aodStyle || 'full';
-  PH.lockFx = s.lockFx || 'glass'; PH.lockFont = s.lockFont || 0;
+  PH.lockFx = s.lockFx || 'glass'; PH.lockFont = Math.max(0, Math.min(2, Math.round(+s.lockFont) || 0));
   PH.lockLayout = s.lockLayout || 'inline'; PH.lockStretch = s.lockStretch || 1;
   savePH(); persistDev();
   draw(); paintLockWall(); applyLockStyle();
@@ -12746,10 +12907,8 @@ function wallThumbCanvas(st, wpx, hpx){
   return c;
 }
 function wallClockHTML(){
-  const t = lkClockStr();
-  if (PH.lockLayout === 'stack') return `<b>${t.h}</b><b>${t.m}</b>`;
-  if (PH.lockLayout === 'compact') return `<b class="nocolon">${t.h}${t.m}</b>`;
-  return `<b>${t.h}:${t.m}</b>`;
+  /* the thumb clock: the same custom numerals, mini and solid */
+  return miniClockHTML(lkClockStr());
 }
 /* ---------- Wallpapers (new design) ---------- */
 function wallpapersContent(){
@@ -12948,8 +13107,8 @@ function wpEditContent(){
     });
     host.appendChild(row);
   };
-  mkChips(secLock, 'Clock effect', [['glass', 'Liquid glass'], ['solid', 'Solid']], () => d.lockFx, v => { d.lockFx = v; });
-  mkChips(secLock, 'Clock font', PH_FONTS.map((f, i) => [i, f.label]), () => d.lockFont, v => { d.lockFont = Number(v); });
+  mkChips(secLock, 'Clock effect', [['glass', 'Liquid glass digits'], ['solid', 'Solid digits']], () => d.lockFx, v => { d.lockFx = v; });
+  mkChips(secLock, 'Clock weight', [[0, 'Regular'], [1, 'Bold'], [2, 'Heavy']], () => lkWeightIdx(), v => { d.lockFont = Number(v); });
   mkChips(secLock, 'Clock position', [['inline', 'Inline'], ['stack', 'Stacked'], ['compact', 'Compact']], () => d.lockLayout, v => { d.lockLayout = v; });
   const stretchCard = document.createElement('div');
   stretchCard.className = 'set-card';
@@ -12983,15 +13142,10 @@ function wpEditContent(){
     const cvs = lockPrev.querySelector('canvas');
     cvs.width = 180; cvs.height = 312;
     paintWallLayer(cvs, d.lock);
-    const clock = d.lockLayout === 'stack'
-      ? `<b>${t.h}</b><b>${t.m}</b>`
-      : d.lockLayout === 'compact'
-      ? `<b style="letter-spacing:-3px">${t.h}${t.m}</b>`
-      : `<b>${t.h}</b><span class="lk-colon">:</span><b>${t.m}</b>`;
     lockPrev.querySelector('.wp-lay').innerHTML = `${wpSB}
       <span class="wpe-date">${lkDateStr()}</span>
-      <div class="wpe-clockwrap ${d.lockFx}" style="margin:52px auto 0;max-width:150px">
-        <div class="wpe-clock" style="--lkfont:${PH_FONTS[d.lockFont].css};--lkstretch:${d.lockStretch};--lktrack:${d.lockLayout === 'compact' ? '-2px' : '0'}">${clock}<span class="lk-ampm">${t.ap}</span></div>
+      <div class="wpe-clockwrap ${d.lockFx}" style="margin:36px auto 0">
+        <div class="wpe-clock lk-clock lay-${d.lockLayout} ${d.lockFx === 'solid' ? 'solid' : 'glass'}" style="font-size:44px;--lkstretch:${d.lockStretch}">${lockClockHTML(t, { weight: d.lockFont, lay: d.lockLayout, noAmpm: true })}<span class="lk-ampm">${t.ap}</span></div>
       </div>
       <span class="wpe-lockico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>`;
   }
@@ -13021,7 +13175,8 @@ function wpEditContent(){
     wallState.home = d.home ? JSON.parse(JSON.stringify(d.home)) : null;
     wallState.lock = d.lock ? JSON.parse(JSON.stringify(d.lock)) : null;
     PH.aod = d.aod; PH.aodStyle = d.aodStyle;
-    PH.lockFx = d.lockFx; PH.lockFont = d.lockFont; PH.lockLayout = d.lockLayout; PH.lockStretch = d.lockStretch;
+    PH.lockFx = d.lockFx; PH.lockFont = Math.max(0, Math.min(2, Math.round(+d.lockFont) || 0));
+    PH.lockLayout = d.lockLayout; PH.lockStretch = d.lockStretch;
   };
   btnSave.addEventListener('click', () => {
     commit();
@@ -13134,6 +13289,48 @@ function iconsContent(){
     styles.appendChild(b);
   });
   w.appendChild(styles);
+  /* Flux color: the recolor tint for the Flux theme — palette swatches,
+     a free-form custom color, or follow the accent color */
+  const fluxCard = document.createElement('div');
+  fluxCard.className = 'set-card';
+  fluxCard.style.cssText = 'margin-top:12px;padding:14px 15px 16px';
+  fluxCard.innerHTML = `<div class="fnt-lbl"><span>Flux color</span><span class="fluxCur"></span></div>
+    <p style="font-size:11.5px;color:#8e8e93;margin:7px 0 10px">The color Flux recolors every icon with.</p>
+    <div class="ic-swatches flux-swatches"></div>
+    <div class="flux-custom"><input type="color" class="flux-picker" aria-label="Custom Flux color"><span>Custom color</span>
+      <button class="flux-reset" type="button">Match accent</button></div>`;
+  w.appendChild(fluxCard);
+  const fluxSw = fluxCard.querySelector('.flux-swatches');
+  const paintFluxCard = () => {
+    const cur = fluxColor();
+    fluxCard.querySelector('.fluxCur').textContent = fluxHex ? fluxHex.toUpperCase() : 'Match accent';
+    fluxCard.querySelector('.flux-picker').value = cur;
+    fluxCard.querySelector('.flux-reset').style.visibility = fluxHex ? 'visible' : 'hidden';
+    fluxSw.innerHTML = '';
+    ACCENT_PALETTE.forEach(hex => {
+      const b = document.createElement('button');
+      b.className = 'ic-sw' + (fluxHex === hex ? ' sel' : '');
+      b.setAttribute('aria-label', 'Flux ' + hex);
+      b.style.background = hex;
+      if (fluxHex === hex) b.innerHTML = `<span class="chk">${SETX_IC.check.replace('viewBox="0 0 24 24"', 'viewBox="0 0 24 24" width="14" height="14"')}</span>`;
+      b.addEventListener('click', () => {
+        fluxHex = hex;
+        applyIconTheme(); persistDev(); paintFluxCard();
+        if (iconTheme !== 'flux') toastNow('Flux will use ' + hex.toUpperCase());
+      });
+      fluxSw.appendChild(b);
+    });
+  };
+  fluxCard.querySelector('.flux-picker').addEventListener('input', e => {
+    fluxHex = e.target.value;
+    applyIconTheme(); persistDev(); paintFluxCard();
+  });
+  fluxCard.querySelector('.flux-reset').addEventListener('click', () => {
+    fluxHex = null;
+    applyIconTheme(); persistDev(); paintFluxCard();
+    toastNow('Flux follows the accent color');
+  });
+  paintFluxCard();
   /* bright/dark display */
   const dd = document.createElement('button');
   dd.className = 'ic-ddrow';
@@ -13298,9 +13495,7 @@ function lockSettingsContent(){
     <div class="lp">
       <div id="lspDate" style="font-size:15px;font-weight:600;color:#fff;margin-top:26px"></div>
       <div class="lk-clockwrap ${PH.lockFx}" id="lspWrap" style="margin-top:14px">
-        <div class="lk-clock" id="lspClock" style="--lkstretch:1">
-          <b id="lspH">09</b><span class="lk-colon">:</span><b id="lspM">32</b><span class="lk-ampm">PM</span>
-        </div>
+        <div class="lk-clock" id="lspClock" style="font-size:56px;--lkstretch:1"><span id="lspDigits"></span></div>
       </div>
     </div>`;
   w.appendChild(prev);
@@ -13310,18 +13505,11 @@ function lockSettingsContent(){
   else paintWallLayer(pcv, st);
   const lclock = prev.querySelector('#lspClock');
   const t = lkClockStr();
-  prev.querySelector('#lspH').textContent = t.h;
-  prev.querySelector('#lspM').textContent = t.m;
   prev.querySelector('#lspDate').textContent = lkDateStr();
   const paintPrev = () => {
-    lclock.style.setProperty('--lkfont', PH_FONTS[PH.lockFont].css);
-    lclock.style.setProperty('--lktrack', PH.lockLayout === 'compact' ? '-5px' : '0px');
-    prev.querySelector('#lspWrap').className = 'lk-clockwrap ' + PH.lockFx;
-    lclock.querySelectorAll('b').forEach((b, i) => { b.style.display = ''; });
-    lclock.querySelector('.lk-colon').style.display = PH.lockLayout === 'compact' ? 'none' : '';
-    lclock.style.flexDirection = PH.lockLayout === 'stack' ? 'column' : 'row';
+    lclock.className = 'lk-clock ' + (PH.lockFx === 'solid' ? 'solid' : 'glass') + ' lay-' + PH.lockLayout;
     lclock.style.setProperty('--lkstretch', PH.lockStretch);
-    lclock.querySelectorAll('b').forEach(b => { b.style.fontSize = PH.lockLayout === 'stack' ? '64px' : '56px'; });
+    prev.querySelector('#lspDigits').innerHTML = lockClockHTML(lkClockStr(), { noAmpm: true });
   };
   paintPrev();
   const mkChipRow = (title, chips, cur, cb) => {
@@ -13341,8 +13529,8 @@ function lockSettingsContent(){
     });
     w.appendChild(row);
   };
-  mkChipRow('Clock effect', [['glass', 'Liquid glass'], ['solid', 'Solid']], () => PH.lockFx, v => { PH.lockFx = v; savePH(); applyLockStyle(); });
-  mkChipRow('Clock font', PH_FONTS.map((f, i) => [i, f.label]), () => PH.lockFont, v => { PH.lockFont = v; savePH(); applyLockStyle(); });
+  mkChipRow('Clock effect', [['glass', 'Liquid glass digits'], ['solid', 'Solid digits']], () => PH.lockFx, v => { PH.lockFx = v; savePH(); applyLockStyle(); paintPrev(); });
+  mkChipRow('Clock weight', [[0, 'Regular'], [1, 'Bold'], [2, 'Heavy']], () => lkWeightIdx(), v => { PH.lockFont = Number(v); savePH(); applyLockStyle(); paintPrev(); });
   /* layout chips */
   const lbl = document.createElement('div');
   lbl.className = 'set-sec-label';
@@ -13546,6 +13734,8 @@ function wpEscape(){
 /* ---------- notifications + wallpaper + theme system overrides ---------- */
 function wallSrc(side){ const st = wallState[side]; return (st && (st.src || st.wall)) ? st : null; }
 function paintWallLayer(cv2, src){
+  const tok = _wpTok(cv2);
+  const still = () => cv2.isConnected && cv2.__wpT === tok;
   const g = cv2.getContext('2d');
   const W = cv2.width, H = cv2.height;
   if (typeof src === 'string') src = { src };
@@ -13562,8 +13752,8 @@ function paintWallLayer(cv2, src){
   if (c && c.complete && c.naturalWidth){ cover(c); return; }
   paintDefaultWall(g, W, H, cv2);
   const im = new Image();
-  im.onload = () => { wallImgCache[s] = im; if (cv2.isConnected) cover(im); };
-  im.onerror = () => { if (cv2.isConnected) paintDefaultWall(g, W, H, cv2); };
+  im.onload = () => { wallImgCache[s] = im; if (still()) cover(im); };
+  im.onerror = () => { if (still()) paintDefaultWall(g, W, H, cv2); };
   im.src = s;
 }
 function draw(){
@@ -13586,13 +13776,18 @@ function applyWallpaper(src, which){
 }
 function iconInner(app){
   if (!app) return '';
+  /* the icon shape setting reshapes every icon EXCEPT the Geometry Dash apps —
+     they always keep their own square icon, whatever the shape is set to */
   const baseId = app.clone || app.id;
+  const gd = CIRCLE_GD_APPS.has(baseId);
+  _shapeBypass = gd;
   let inner;
-  if (iconShape === 'circle' && CIRCLE_GD_APPS.has(baseId)) inner = GD_CIRCLE_ICON();
-  else if (customIcons[app.id]) inner = imgInner(customIcons[app.id], false, false);
-  else if (app.url) inner = imgInner(app.icon, false, true);
-  else if (app.icon) inner = imgInner(app.icon, !!app.white, false);
-  else inner = shaped(uniqSVG(ICONS[app.id] ? ICONS[app.id]() : ''));
+  try {
+    if (customIcons[app.id]) inner = imgInner(customIcons[app.id], false, false);
+    else if (app.url) inner = imgInner(app.icon, false, true);
+    else if (app.icon) inner = imgInner(app.icon, !!app.white, false);
+    else inner = shaped(uniqSVG(ICONS[app.id] ? ICONS[app.id]() : ''));
+  } finally { _shapeBypass = false; }
   return iconThemeWrap(baseId, inner);
 }
 function applyGrid(rerender){
@@ -13625,7 +13820,7 @@ function initSimbar(){}
 function persistDev(){
   const payload = { installed, pages: pages.map(p => p.map(serSlot)), dock: dockSlots.map(serSlot), newApps: [...newBadges], wallpaper: { home: wallState.home, lock: wallState.lock }, theme: darkTheme ? 'dark' : 'light', font: fontSavedIdx, settings: { google: setAccount },
     grid: gridKey, shape: iconShape, accent: accentHex, icons: customIcons, defapps: defApps, disabled: [...disabledApps],
-    itheme: iconTheme, isz: iconSizeK, ph: PH,
+    itheme: iconTheme, isz: iconSizeK, flux: fluxHex, ph: PH,
     files: DLFILES.map(f => ({ name: f.name, size: f.size, date: f.date, app: serApp(f.app) })) };
   try { Store2.set(DEVKEY, JSON.stringify(payload)); } catch (e) {}
 }
@@ -13652,6 +13847,8 @@ function restoreDevState(st){
   if (st.grid && GRIDS[st.grid]) gridKey = st.grid;
   if (st.shape === 'square' || st.shape === 'pebble' || st.shape === 'circle') iconShape = st.shape;
   if (typeof st.itheme === 'string' && ICON_THEMES.some(t => t.id === st.itheme)) iconTheme = st.itheme;
+  if (st.flux === null) fluxHex = null;
+  else if (typeof st.flux === 'string' && /^#[0-9a-f]{6}$/i.test(st.flux)) fluxHex = st.flux;
   if (typeof st.isz === 'number' && st.isz >= .8 && st.isz <= 1.2) iconSizeK = st.isz;
   if (typeof st.accent === 'string' && /^#[0-9a-f]{6}$/i.test(st.accent)) accentHex = st.accent;
   if (st.icons && typeof st.icons === 'object' && !Array.isArray(st.icons)){
